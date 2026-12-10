@@ -62,7 +62,7 @@ details.req summary{cursor:pointer;color:var(--muted);font-size:14px}
 @media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}header{flex-wrap:wrap}header select{min-width:0;width:100%}}
 </style></head>
 <body>
-<div style="position:sticky;top:0;z-index:99;background:#FFC22E;color:#141414;border-bottom:3px solid #141414;font:700 14px/1.4 system-ui;padding:10px 16px;text-align:center">Read-only demo with Shaadi ke Laddu's real scenes, shots, sheets, keyframes and story map. Every stage is open for browsing; in the real Edit Room each one stays locked until the one before is approved. <a href="../../engineering.html#tools" style="color:#141414">Back to the portfolio</a></div>
+<div style="position:sticky;top:0;z-index:99;background:#FFC22E;color:#141414;border-bottom:3px solid #141414;font:700 14px/1.4 system-ui;padding:10px 16px;text-align:center">Read-only demo with Shaadi ke Laddu's real scenes, shots, sheets, keyframes and story map. Every stage is open for browsing; in the real Edit Room each one stays locked until the one before is approved. The rewrite and fix buttons ask Claude live (one question an hour). <a href="../../engineering.html#tools" style="color:#141414">Back to the portfolio</a></div>
 <header><h1>Edit room</h1><select id="proj" aria-label="Project"></select><button class="b" onclick="openAdd()">+ Add project</button><button class="b" id="deptbtn" onclick="toggleDept()">Departments</button><span class="spacer"></span><span id="reqs" class="meta"></span></header>
 <main><div id="add"></div><div class="steps" id="steps"></div><div id="panel"><p class="meta">Loading…</p></div><div id="requests"></div></main>
 <div class="toast" id="toast"></div>
@@ -78,9 +78,20 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');set
 function store(k,v){try{v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}}
 function recall(k){try{return localStorage.getItem(k)}catch(e){return null}}
 
+const CLAUDE='https://portfolio-claude.drocosaad.workers.dev'; // the portfolio-claude Worker (Claude Haiku 5.5, one question an hour per visitor)
+function showReply(t){let b=$('reply');if(!b){b=document.createElement('div');b.id='reply';b.style.cssText='position:fixed;right:18px;bottom:18px;max-width:520px;max-height:60vh;overflow:auto;z-index:100;background:#fff;border:3px solid #141414;border-radius:16px;box-shadow:6px 6px 0 #141414;padding:16px 18px;font:15px/1.5 system-ui;white-space:pre-wrap';document.body.appendChild(b)}
+  b.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px;font-weight:800;margin-bottom:6px"><span>Claude (Haiku 5.5)</span><button onclick="this.closest(\'#reply\').remove()" style="border:0;background:none;font:inherit;cursor:pointer">✕</button></div>';
+  b.appendChild(document.createTextNode(t))}
 async function api(path,body){
-  // ponytail: read-only demo; the real Edit Room is a local Python server, and a POST there writes a request Claude works on.
-  if(body) throw new Error('Read-only demo: in the real Edit Room this button sends the request to Claude.');
+  if(path==='/api/request'){
+    if(!['rewrite_scene','rewrite_shot','fix_graph'].includes(body.kind)) throw new Error("The demo doesn't make pictures or renders. In the real Edit Room this button queues the job for Claude.");
+    showReply('Asking Claude…');
+    try{const r=await fetch(CLAUDE+'/edit-room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:body.kind,target:body.target,note:body.note})});
+      const j=await r.json(); showReply(j.reply||j.error||'No answer.')}
+    catch(e){showReply("The live Claude demo isn't reachable right now.")}
+    return S.data;
+  }
+  if(body) throw new Error('Read-only demo: approvals are not saved here.');
   const url=path.startsWith('/api/project/')?'api/project-'+path.split('/').pop()+'.json':'api/'+path.slice(5)+'.json';
   const r=await fetch(url); return r.json();
 }

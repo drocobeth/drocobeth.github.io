@@ -1,0 +1,8 @@
+{
+  "name": "portfolio-claude",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy", "check": "tsc --noEmit" },
+  "dependencies": { "@anthropic-ai/sdk": "latest" },
+  "devDependencies": { "@cloudflare/workers-types": "latest", "typescript": "latest", "wrangler": "latest" }
+}

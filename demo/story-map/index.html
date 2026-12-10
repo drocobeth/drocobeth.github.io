@@ -149,4 +149,25 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;D.scenes.forEach((s,i)=>ord[s.
   render()}).catch(()=>{$('#shot').textContent='Could not load data.json beside this page.'});
 }
 </script>
+
+<div id="ask" style="position:fixed;right:18px;bottom:18px;z-index:100;font:15px/1.5 system-ui">
+  <button id="askbtn" style="font:800 15px system-ui;background:#FF5533;color:#141414;border:3px solid #141414;border-radius:999px;padding:12px 20px;box-shadow:5px 5px 0 #141414;cursor:pointer">Check a prompt with Claude</button>
+  <div id="askbox" hidden style="width:min(460px,90vw);background:#fff;border:3px solid #141414;border-radius:16px;box-shadow:6px 6px 0 #141414;padding:16px;margin-top:10px">
+    <div style="font-weight:800;margin-bottom:6px">Check a video prompt against the story map</div>
+    <p style="margin:0 0 8px;color:#4A443B">Pick a shot, paste a prompt, and Claude (Haiku 5.5) lists leaks, missing people and broken states, the way the film's gate does. One question an hour.</p>
+    <select id="askshot" style="font:inherit;padding:6px;width:100%;margin-bottom:8px"><option>S1.1</option><option>S1.2</option><option>S1.3</option><option>S1.4</option><option>S1.5</option><option>S2.1</option><option>S2.2</option><option>S2.3</option><option>S2.4</option><option>S2.5</option><option>S3.1</option><option>S3.1L</option><option>S3.1G1</option><option>S3.1G2</option><option>S3.2</option><option>S3.3</option><option>S3.4F</option><option>S3.4</option><option>S3.5</option><option>S3.5R</option><option>S3.6</option><option>S3.6R</option><option>S5.1</option><option>S5.2</option><option>S5.3</option><option>S5.4</option><option>S5.5</option><option>S5.6</option><option>S5.7</option><option>S5.8</option></select>
+    <textarea id="askprompt" rows="6" maxlength="3000" placeholder="Paste a video prompt for this shot" style="width:100%;box-sizing:border-box;font:inherit;padding:8px"></textarea>
+    <button id="asksend" style="margin-top:8px;font:800 15px system-ui;background:#FFC22E;border:3px solid #141414;border-radius:12px;padding:8px 16px;cursor:pointer">Check it</button>
+    <div id="askout" style="white-space:pre-wrap;margin-top:10px"></div>
+  </div>
+</div>
+<script>
+(()=>{const CLAUDE='https://portfolio-claude.drocosaad.workers.dev',$=id=>document.getElementById(id);
+  $('askbtn').onclick=()=>{$('askbox').hidden=!$('askbox').hidden};
+  $('asksend').onclick=async()=>{$('askout').textContent='Asking Claude…';
+    try{const r=await fetch(CLAUDE+'/check-prompt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target:$('askshot').value,prompt:$('askprompt').value})});
+      const j=await r.json();$('askout').textContent=j.reply||j.error||'No answer.'}
+    catch(e){$('askout').textContent="The live Claude demo isn't reachable right now."}};})();
+</script>
+<a href="../../engineering.html#tools" style="position:fixed;left:18px;bottom:18px;z-index:100;font:800 14px system-ui;background:#FFF4DE;color:#141414;border:3px solid #141414;border-radius:999px;padding:10px 16px;box-shadow:4px 4px 0 #141414;text-decoration:none">← Back to the portfolio</a>
 </body></html>

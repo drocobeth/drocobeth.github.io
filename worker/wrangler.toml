@@ -1,0 +1,11 @@
+name = "portfolio-claude"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://drocobeth.github.io,http://localhost:8790"
+
+# KV for the one-question-an-hour limit; the id is filled in after `wrangler kv namespace create LIMITS`
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "8994682df02a4c678401b9d4a79e3511"
