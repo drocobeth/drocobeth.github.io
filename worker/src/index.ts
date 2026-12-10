@@ -14,7 +14,7 @@ interface Env {
 type Film = {
   geography: string;
   scenes: Record<string, string>;
-  shots: Record<string, Record<string, unknown> & { refs?: [string, string][] }>;
+  shots: Record<string, Record<string, unknown> & { cands?: { people: [string, string][]; props: [string, string][]; place: [string, string] | null } }>;
   cast: Record<string, { kind: string; description: string }>;
 };
 const F = film as unknown as Film;
@@ -29,6 +29,19 @@ const DAY = 86400;
 const IMAGE_MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 const SITE = "https://drocobeth.github.io/";
 const SITE_DAILY_CAP = 60;
+// Owner's site-wide caps: at most 3 Claude (Haiku) answers and 3 keyframes in any clock hour, across all visitors.
+const CLAUDE_PER_HOUR = 3;
+const IMAGES_PER_HOUR = 3;
+
+// ponytail: KV counters are eventually consistent, so two visitors in the same second may both pass; at these prices
+// that overshoot costs a fraction of a cent. A Durable Object would make the count exact if that ever matters.
+async function takeHourlySlot(env: Env, kind: string, cap: number): Promise<boolean> {
+  const key = `${kind}hour:` + new Date().toISOString().slice(0, 13);
+  const used = Number((await env.LIMITS.get(key)) ?? 0);
+  if (used >= cap) return false;
+  await env.LIMITS.put(key, String(used + 1), { expirationTtl: 2 * HOUR });
+  return true;
+}
 
 const SYSTEM = `You are the assistant inside the Edit Room, a film tool, answering a visitor on a public, read-only demo.
 The film is Shaadi ke Laddu, a 1975 Indian wedding comedy made with AI video models. Use only the film data you are given;
@@ -113,10 +126,16 @@ async function keyframe(req: Request, env: Env, b: Record<string, unknown>, orig
   const today = "imgcount:" + new Date().toISOString().slice(0, 10);
   const used = Number((await env.LIMITS.get(today)) ?? 0);
   if (used >= SITE_DAILY_CAP) return reply({ error: "Today's free keyframes are used up. Please try tomorrow." }, 429, origin);
+  if (!(await takeHourlySlot(env, "img", IMAGES_PER_HOUR))) return reply({ error: "This hour's 3 free keyframes are taken. Please try again later." }, 429, origin);
   await env.LIMITS.put(visitor, "1", { expirationTtl: DAY });
   await env.LIMITS.put(today, String(used + 1), { expirationTtl: 2 * DAY }); // ponytail: KV count is approximate; the cap sits well under the free allowance
 
-  const refs = shot.refs ?? [];
+  // References: the people the frame description names (else the first two in the shot), then the place, then props; at most 4.
+  // Handing the model every guest made it line them all up (first test, S3.4), so only the named ones go in.
+  const c = shot.cands ?? { people: [], props: [], place: null };
+  const frame = String(shot.first_frame ?? "").toLowerCase();
+  const named = c.people.filter(([n]) => frame.includes(n.toLowerCase()));
+  const refs = [...(named.length ? named : c.people.slice(0, 2)), ...(c.place ? [c.place] : []), ...c.props].slice(0, 4);
   const form = new FormData();
   for (const [i, [, path]] of refs.entries()) {
     const r = await fetch(SITE + path);
@@ -124,10 +143,11 @@ async function keyframe(req: Request, env: Env, b: Record<string, unknown>, orig
   }
   const who = refs.map(([name], i) => `Image ${i} shows ${name}: keep it exactly as shown.`).join(" ");
   const prompt = [
-    `One still frame from Shaadi ke Laddu, a 1975 Indian wedding comedy film. Shot ${target}: ${shot.title ?? ""}.`,
-    shot.first_frame ? `The frame: ${shot.first_frame}.` : "",
+    shot.first_frame ? `Framing, exactly as described: ${shot.first_frame}.` : "",
+    `A still frame from Shaadi ke Laddu, a 1975 Indian wedding comedy film. Shot ${target}: ${shot.title ?? ""}.`,
     shot.place ? `Place: ${shot.place}.` : "",
     who,
+    "Show only the people the framing describes; do not line people up for a group photo.",
     note ? `Visitor's note: ${note}.` : "",
     "Photoreal and cinematic, warm afternoon light, 16:9 landscape. No text, no letters, no watermark.",
   ].join(" ").slice(0, 1800);
@@ -170,6 +190,7 @@ export default {
     // One Claude call per visitor per hour (owner's limit). The key is set before the call so parallel clicks can't slip through.
     const key = await visitorKey(req.headers.get("CF-Connecting-IP") ?? "unknown");
     if (await env.LIMITS.get(key)) return reply({ error: "One question an hour per visitor. Please come back later." }, 429, origin);
+    if (!(await takeHourlySlot(env, "claude", CLAUDE_PER_HOUR))) return reply({ error: "The demo has answered its 3 questions for this hour. Please try again later." }, 429, origin);
     await env.LIMITS.put(key, "1", { expirationTtl: HOUR });
 
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
