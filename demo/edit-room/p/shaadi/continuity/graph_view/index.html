@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Film knowledge graph</title>
+<meta name="claude:search" content="An interactive continuity board for a film: a strip of all its shots on a time line, and for the chosen shot a web of the people, props and place in it, joined by threads that name how they relate. Cards give each one's state in that shot, a seat map shows who sits where, and any person or prop can be followed through every shot. Also known as a knowledge graph, shot breakdown or continuity bible.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work: a film's continuity board, dense but calm
+   IDEA the continuity supervisor's wall: a strip of shots at true time, and photos pinned up with string between them
+   PICTURE the chosen shot's web: its place in the middle, the cast around it, props inside, threads naming each relation
+   COLOUR white ground, haveli indigo bands, marigold for what is chosen, lime for Shalu's green theme marks
+   TYPE Rozha One for titles (poster lettering) + Hind for text; the same page serves every film's graph (kg.py view)
+   LAYOUT laptop: title band, shot strip, web 3/5 beside the shot card; seats and a node's history below. Phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1330);--ink:light-dark(#191b2e,#eef0fb);--soft:light-dark(#5b5f78,#a9aed0);--line:light-dark(#dfe1ec,#2b3160);--panel:light-dark(#f5f6fb,#161b42);--ind:light-dark(#27348b,#3a49b8);--mar:#f0a020;--lime:#7fbf2e;--pink:#d9558c;--char:#c4682f;--prop:#3f6f9a;--place:#4b8a5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:24px;margin-bottom:8px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.top{background:var(--ind);color:#fff;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.top p{margin:6px 0 0;color:#dfe3ff;max-width:60ch}
+.figs{display:flex;flex-wrap:wrap;gap:8px 22px}
+.figs div{white-space:nowrap}.figs b{display:block;font:400 30px/1 "Rozha One",Georgia,serif}.figs span{font-size:13px;color:#dfe3ff}
+.scroll{overflow-x:auto}
+.strip{position:relative;height:64px;min-width:880px;margin-top:4px}
+.strip button{position:absolute;top:0;height:46px;border:1px solid var(--bg);border-radius:4px;background:var(--ind);color:#fff;font:600 13px Hind,sans-serif;cursor:pointer;padding:0;overflow:hidden;white-space:nowrap}
+.strip button.on{background:var(--mar);color:#191b2e;outline:3px solid var(--ink);outline-offset:1px;z-index:2}
+.strip button:focus-visible{outline:3px solid var(--mar)}
+.ticks{position:absolute;top:50px;left:0;right:0;font-size:13px;color:var(--soft)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+.fig{position:relative;min-height:560px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;fill:var(--ink);font:14px Hind,sans-serif}
+.node{cursor:pointer}.node:focus{outline:none}.node:focus-visible circle.ring{stroke:var(--mar);stroke-width:5}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.meta{color:var(--soft);font-size:14px;margin:2px 0 10px}
+.frames{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:14px;margin-bottom:12px}
+.frames b{display:block;font-size:13px;color:var(--soft)}
+.states{max-height:620px;overflow-y:auto;display:grid;gap:8px;padding-right:4px}
+.st{border-left:4px solid var(--char);padding:6px 10px;background:var(--panel);border-radius:0 8px 8px 0;cursor:pointer}
+.st.prop{border-color:var(--prop)}.st.place{border-color:var(--place)}.st.sel{outline:2px solid var(--mar)}
+.st h3{margin:0;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px}
+.st h3 small{font-weight:400;color:var(--soft);font-size:13px}.st h3 small.no{color:var(--pink);font-weight:600}
+.st dl{margin:4px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1px 10px;font-size:14px}.st dt{color:var(--soft)}.st dd{margin:0}
+.low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.seats{position:relative;min-height:340px}
+.hist{display:grid;gap:6px;max-height:420px;overflow-y:auto}
+.hist button{all:unset;cursor:pointer;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:8px;background:var(--panel);font-size:14px}
+.hist button.on{outline:2px solid var(--mar)}.hist button b{white-space:nowrap}
+.hist button:focus-visible{outline:3px solid var(--mar)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:3px solid}
+@media(max-width:900px){.main,.low{grid-template-columns:minmax(0,1fr)}.states{max-height:none}}
+@media(max-width:600px){.fig{min-height:440px}.frames{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band top">
+<div><h1 id="ttl">Knowledge graph</h1>
+<p>Every person, prop and place in every shot, its state there, and how the nodes relate. Pick a shot on the strip; pick anyone to follow them through the film.</p></div>
+<div class="figs" id="figs"></div>
+</header>
+<section class="band" style="padding-bottom:0">
+<div class="scroll"><div class="strip" id="strip"></div></div>
+</section>
+<section class="band main">
+<div><div class="fig" id="net"><svg id="netsvg" role="img" aria-label="The chosen shot's people, props and place, joined by their relations"></svg></div>
+<div class="key"><span><i style="border-color:var(--char)"></i>character</span><span><i style="border-color:var(--prop)"></i>prop</span><span><i style="border-color:var(--place)"></i>place</span><span>threads: relations true in this shot</span><span id="net-note"></span></div></div>
+<div class="card" id="shot"></div>
+</section>
+<section class="band low" style="padding-top:0">
+<div class="card" id="seatcard"><h2>Seats in this shot</h2><div class="meta" id="seatnote"></div><div class="fig seats" id="seatfig"><svg id="seatsvg" role="img" aria-label="Seat map of the guests' chairs facing the mandap"></svg></div></div>
+<div class="card"><h2 id="histname">History</h2><div class="meta">Its state in every shot it is in. Pick a row to open that shot.</div><div class="hist" id="hist"></div></div>
+</section>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nice=n=>n.replace(/^THE /,'The ').replace(/^GUEST /,'Guest ').replace(/^SHALU$/,'Shalu').replace(/\b([A-Z])([A-Z]+)\b/g,(m,a,b)=>a+b.toLowerCase());
+const FIELDS={character:['where','facing','doing','holding','look'],prop:['where','condition'],place:['condition']};
+let D=null,cur=null,node=null,K='kg';const ord={},PAL=['var(--ind)','var(--pink)','var(--place)','var(--prop)','var(--char)'],placeCol={};
+const col=k=>`var(--${k==='character'?'char':k})`;
+function active(r,sid){const i=ord[sid];if(r.from_scene&&ord[r.from_scene]>i)return false;if(r.until&&ord[r.until]<i)return false;return true}
+function inShot(s){return[...(s.place?[s.place]:[]),...s.chars,...s.props]}
+function strip(){
+  const T=D.scenes[D.scenes.length-1].t1,el=$('#strip');
+  el.innerHTML=D.scenes.map(s=>`<button data-s="${esc(s.id)}" class="${s.id===cur?'on':''}" style="${s.id===cur?'':'background:'+(placeCol[s.place]||PAL[0])+';'}left:${s.t0/T*100}%;width:${(s.t1-s.t0)/T*100}%" title="${esc(s.id+' · '+s.title)}" aria-label="${esc(s.id+', '+s.title)}">${(s.t1-s.t0)/T*880>34?esc(s.id):''}</button>`).join('')
+   +'<div class="ticks">'+[0,15,30,45,60,75].map(t=>`<span style="left:${t/T*100}%">${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</span>`).join('')+'</div>';
+}
+function web(){
+  const s=D.scenes[ord[cur]],svg=$('#netsvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const cx=W/2,cy=H/2,R=Math.min(W,H)/2,pos={},cast=s.chars.filter(n=>!/^GUEST \d/.test(n)),guests=s.chars.filter(n=>/^GUEST \d/.test(n));
+  const ring=(list,rad,start)=>list.forEach((n,i)=>{const a=start+i/list.length*2*Math.PI;pos[n]=[cx+Math.cos(a)*rad*(W>H?1.25:1),cy+Math.sin(a)*rad]});
+  if(s.place)pos[s.place]=[cx,cy];
+  ring(s.props,R*0.36,-Math.PI/2+0.3);ring(cast,guests.length?R*0.58:R*0.66,-Math.PI/2);ring(guests,R*0.84,-Math.PI/2+0.15);
+  const rels=D.relations.filter(r=>r.rel!=='sits_in'&&pos[r.from]&&pos[r.to]&&active(r,cur));
+  const lab=rels.length<=14;
+  let out=s.place?s.chars.concat(s.props).map(n=>`<line x1="${cx}" y1="${cy}" x2="${pos[n][0]}" y2="${pos[n][1]}" stroke="var(--line)" stroke-width="1"/>`).join(''):'';
+  out+=rels.map(r=>{const[a,b]=[pos[r.from],pos[r.to]];return`<g><title>${esc(nice(r.from)+' '+r.rel.replace('_',' ')+' '+nice(r.to)+(r.note?': '+r.note:''))}</title><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${r.rel==='beside'||r.rel==='leans_on'?'var(--lime)':'var(--soft)'}" stroke-width="2" stroke-opacity=".75"/>${lab?`<text x="${(a[0]+b[0])/2}" y="${(a[1]+b[1])/2}" text-anchor="middle" font-size="13" style="font-size:13px">${esc(r.rel.replace('_',' '))}</text>`:''}</g>`}).join('');
+  out+=inShot(s).map(n=>{const e=D.entities[n],[x,y]=pos[n],r=n===s.place?44:/^GUEST/.test(n)?20:e.kind==='prop'?24:30,id='c'+btoa(unescape(encodeURIComponent(n))).replace(/[^a-z0-9]/gi,'');
+    return`<g class="node" tabindex="0" role="button" data-n="${esc(n)}" aria-label="${esc(nice(n))}"><defs><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath></defs>
+    <circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)"/>${e.thumb?`<image href="${esc(e.thumb)}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" clip-path="url(#${id})" preserveAspectRatio="xMidYMid slice"/>`:''}
+    <circle class="ring" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${n===node?'var(--mar)':col(e.kind)}" stroke-width="${n===node?5:3}"/>
+    <text x="${x}" y="${y+r+16}" text-anchor="middle" style="font-size:${/^GUEST/.test(n)?13:14}px">${esc(nice(n))}</text></g>`}).join('');
+  svg.innerHTML=out;
+  $('#net-note').textContent=`${inShot(s).length} nodes, ${rels.length} relations${lab?'':' (point at a thread for its name)'}`;
+}
+function shot(){
+  const s=D.scenes[ord[cur]],st=D.states[cur]||{};
+  $('#shot').innerHTML=`<h2>${esc(s.id)} · ${esc(s.title)}</h2><div class="meta">${esc(s.time)} s · ${esc(s.lens)} · ${esc(s.place||'')}</div>
+  ${s.first||s.last?`<div class="frames"><div><b>First frame</b>${esc(s.first)}</div><div><b>Last frame</b>${esc(s.last)}</div></div>`:''}
+  <div class="states">${inShot(s).map(n=>{const e=D.entities[n],x=st[n]||{};return`<div class="st ${e.kind}${n===node?' sel':''}" data-n="${esc(n)}"><h3>${esc(nice(n))}${e.element?`<small>${esc('Element: '+e.element.name+' · '+e.element.folder)}</small>`:e.has_snapshot?'<small class="no">not in Elements</small>':''}</h3>
+  <dl>${(FIELDS[e.kind]||[]).map(k=>`<dt>${k}</dt><dd>${esc(x[k]||'(no state)')}</dd>`).join('')}</dl></div>`}).join('')}</div>`;
+}
+function seats(){
+  const svg=$('#seatsvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const s=D.scenes[ord[cur]],live=D.relations.filter(r=>r.rel==='sits_in'&&active(r,cur)),who={};live.forEach(r=>who[r.to]=r.from);
+  const shown=new Set(s.chars),seat=Object.entries(D.entities).filter(([n,e])=>e.kind==='seat');
+  const outside=D.seat_place&&s.place!==D.seat_place;
+  $('#seatnote').textContent=outside?`This shot is not in ${D.seat_place}: nobody here is seated.`:`Rows face the ${D.seat_front}; marigold = in this shot, outline = seated but out of frame.`;
+  const rows=7,mx=36,top=58,sw=(W-2*mx)/14,sh=(H-top-16)/rows,X=x=>W/2+x/0.6*sw,Y=r=>top+(r-1)*sh;
+  let out=`<rect x="${mx}" y="8" width="${W-2*mx}" height="30" rx="6" fill="var(--pink)" opacity=".85"/><text x="${W/2}" y="28" text-anchor="middle" style="font-size:14px;fill:#fff;stroke:none">${esc(D.seat_front)}</text>`;
+  out+=seat.map(([n,e])=>{const g=who[n],on=g&&shown.has(g),cam=n===D.camera_seat;const x=X(e.x),y=Y(e.row),w=Math.max(sw*0.86,14),h=Math.min(sh*0.7,34);
+    return`<g${g?` class="node" data-n="${esc(g)}" tabindex="0" role="button" aria-label="${esc(nice(g))}"`:''}><title>${esc(n+(g?': '+nice(g):'')+(cam?': the camera':''))}</title><rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="5" fill="${on&&!outside?'var(--mar)':cam?'var(--ink)':'var(--bg)'}" stroke="${g?'var(--mar)':'var(--line)'}" stroke-width="2"/>
+    <text x="${x}" y="${y+h/2+5}" text-anchor="middle" style="font-size:13px;${on&&!outside?'fill:#191b2e;stroke:none':cam?'fill:var(--bg);stroke:none':''}">${cam?'cam':g?esc(g.replace('GUEST ','')):''}</text></g>`}).join('');
+  for(let r=1;r<=rows;r++)out+=`<text x="${mx-8}" y="${Y(r)+Math.min(sh*0.7,34)/2+5}" text-anchor="end" style="font-size:13px;fill:var(--soft)">${r}</text>`;
+  svg.innerHTML=out;
+}
+function hist(){
+  $('#histname').textContent='History · '+nice(node);
+  const e=D.entities[node],list=D.scenes.filter(s=>inShot(s).includes(node));
+  $('#hist').innerHTML=list.map(s=>{const x=(D.states[s.id]||{})[node]||{};const main=e.kind==='character'?[x.doing,x.holding&&'holding: '+x.holding].filter(Boolean).join(' · '):x.condition||x.where;
+    return`<button data-s="${esc(s.id)}" class="${s.id===cur?'on':''}"><b>${esc(s.id)}</b><span>${esc(main||'(no state)')}</span></button>`}).join('')||'<div class="meta">In no shot.</div>';
+}
+function render(){strip();web();shot();if(D.counts.seats)seats();hist();try{localStorage.setItem(K+'-shot',cur);localStorage.setItem(K+'-node',node)}catch(e){}}
+function pickNode(n){if(n&&D.entities[n]){node=n;render()}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(b){cur=b.dataset.s;render();return}const n=ev.target.closest('[data-n]');if(n)pickNode(n.dataset.n)});
+document.addEventListener('keydown',ev=>{const n=ev.target.closest&&ev.target.closest('.node');if(n&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();pickNode(n.dataset.n)}
+  if((ev.key==='ArrowRight'||ev.key==='ArrowLeft')&&!/INPUT|TEXTAREA/.test(ev.target.tagName)&&D){const i=ord[cur]+(ev.key==='ArrowRight'?1:-1);if(D.scenes[i]){cur=D.scenes[i].id;render()}}});
+const ro=new ResizeObserver(()=>{if(D){web();if(D.counts.seats)seats()}});ro.observe($('#net'));ro.observe($('#seatfig'));
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;D.scenes.forEach((s,i)=>ord[s.id]=i);
+  K='kg-'+D.title;document.title=D.title+' graph';$('#ttl').textContent=D.title+' · knowledge graph';
+  [...new Set(D.scenes.map(s=>s.place))].forEach((p,i)=>placeCol[p]=PAL[i%PAL.length]);
+  if(!D.counts.seats)$('#seatcard').remove();
+  let s0=D.scenes[0].id,n0=null;try{s0=localStorage.getItem(K+'-shot')||s0;n0=localStorage.getItem(K+'-node')}catch(e){}
+  cur=ord[s0]!=null?s0:D.scenes[0].id;node=D.entities[n0]?n0:(D.scenes[ord[cur]].chars[0]||Object.keys(D.entities)[0]);const c=D.counts;
+  $('#figs').innerHTML=[[c.nodes,'nodes'],[c.shots,'shots'],[c.states,'states'],[c.relations,'relations'],[c.seats,'seats']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  render()}).catch(()=>{$('#shot').textContent='Could not load data.json beside this page.'});
+}
+</script>
+</body></html>

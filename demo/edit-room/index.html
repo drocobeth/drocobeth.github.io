@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Edit room</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<style>
+:root{--bg:#f6f2ea;--card:#fffdf8;--ink:#28241f;--muted:#6e665b;--faint:#9a9184;--line:#e3dbcd;--green:#2e7a4e;--green-bg:#e3f0e6;--amber:#9a6a14;--amber-bg:#f6ead0;--red:#a8432e;--red-bg:#f6e0d9;--locked:#ece6db}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:2}
+header h1{font-size:17px;font-weight:600;margin:0}
+header select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:240px}
+.spacer{flex:1}
+main{max-width:1180px;margin:0 auto;padding:16px 20px 80px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.step{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.step small{display:block;font-size:12px;color:var(--muted)}
+.step b{font-size:14px;font-weight:600}
+.step.locked{background:var(--locked);color:var(--faint)}
+.step.locked small{color:var(--faint)}
+.step.done small{color:var(--green)}
+.step.on{border:2px solid var(--green);padding:8px 11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.card.ok{border-color:#bcd9c4}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.title{font-weight:600;font-size:15px}
+.meta{font-size:13px;color:var(--muted)}
+.pill{font-size:12px;padding:1px 9px;border-radius:20px;white-space:nowrap}
+.pill.ok{background:var(--green-bg);color:var(--green)}
+.pill.wait{background:var(--amber-bg);color:var(--amber)}
+.pill.bad{background:var(--red-bg);color:var(--red)}
+.chip{font-size:12px;padding:1px 8px;border-radius:6px;background:var(--locked);color:var(--ink)}
+.body{font-family:Georgia,serif;font-size:15px;line-height:1.7}
+.body table{border-collapse:collapse;font:13px/1.5 system-ui,sans-serif}
+.body td,.body th{border:1px solid var(--line);padding:3px 7px;vertical-align:top}
+.body pre{background:var(--bg);padding:10px;border-radius:8px;overflow:auto;font-size:12px;line-height:1.3}
+h2{font-size:16px;font-weight:600;margin:22px 0 8px}
+h3{font-size:13px;font-weight:600;color:var(--muted);text-transform:none;margin:18px 0 6px}
+textarea{width:100%;min-height:44px;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;resize:vertical;margin:10px 0 8px}
+button.b{font:inherit;font-size:14px;padding:5px 13px;border-radius:8px;border:1px solid #cfc5b4;background:var(--card);color:var(--ink);cursor:pointer}
+button.b:hover{background:var(--locked)}
+button.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.p:hover{background:#4a443c}
+button.g{background:var(--green);color:#fff;border-color:var(--green)}
+table.st{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+table.st td,table.st th{border-top:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+table.st th{color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.grid .card{margin:0}
+.sheet{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--locked);display:block}
+.none{width:100%;aspect-ratio:16/9;border-radius:8px;background:var(--locked);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px}
+.thumbs{display:flex;gap:6px;margin-top:6px;overflow-x:auto}
+.thumbs img{height:54px;border-radius:5px}
+.desc{font-size:13px;color:var(--muted);margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.desc:hover{-webkit-line-clamp:unset}
+.locked-note{padding:40px;text-align:center;color:var(--muted)}
+iframe{width:100%;height:880px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+.err{color:var(--red);font-size:13px}
+details.req summary{cursor:pointer;color:var(--muted);font-size:14px}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}header{flex-wrap:wrap}header select{min-width:0;width:100%}}
+</style></head>
+<body>
+<div style="position:sticky;top:0;z-index:99;background:#FFC22E;color:#141414;border-bottom:3px solid #141414;font:700 14px/1.4 system-ui;padding:10px 16px;text-align:center">Read-only demo with Shaadi ke Laddu's real scenes, shots, sheets, keyframes and story map. Every stage is open for browsing; in the real Edit Room each one stays locked until the one before is approved. <a href="../../engineering.html#tools" style="color:#141414">Back to the portfolio</a></div>
+<header><h1>Edit room</h1><select id="proj" aria-label="Project"></select><button class="b" onclick="openAdd()">+ Add project</button><button class="b" id="deptbtn" onclick="toggleDept()">Departments</button><span class="spacer"></span><span id="reqs" class="meta"></span></header>
+<main><div id="add"></div><div class="steps" id="steps"></div><div id="panel"><p class="meta">Loading…</p></div><div id="requests"></div></main>
+<div class="toast" id="toast"></div>
+<script>
+const NAMES={scenes:'Scenes',shots:'Shots',cast:'Cast and keyframes',graph:'Graph',render:'Render'};
+const ORDER=Object.keys(NAMES);
+const S={pid:null,data:null,stage:null,drafts:{},last:'',dept:false,depts:null};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const file=p=>`p/${S.pid}/${p.split('/').map(encodeURIComponent).join('/')}`;
+const md=t=>window.marked?marked.parse(t||''):`<pre>${esc(t)}</pre>`;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+function store(k,v){try{v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}}
+function recall(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+async function api(path,body){
+  // ponytail: read-only demo; the real Edit Room is a local Python server, and a POST there writes a request Claude works on.
+  if(body) throw new Error('Read-only demo: in the real Edit Room this button sends the request to Claude.');
+  const url=path.startsWith('/api/project/')?'api/project-'+path.split('/').pop()+'.json':'api/'+path.slice(5)+'.json';
+  const r=await fetch(url); return r.json();
+}
+async function boot(){
+  const ps=await api('/api/projects');
+  $('proj').innerHTML=ps.map(p=>`<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('');
+  const want=location.hash.slice(1)||recall('editroom.project');
+  S.pid=ps.some(p=>p.id===want)?want:ps[0]?.id;
+  $('proj').value=S.pid;
+  $('proj').onchange=()=>{S.pid=$('proj').value;S.stage=null;S.last='';store('editroom.project',S.pid);location.hash=S.pid;refresh()};
+  addEventListener('hashchange',()=>{const h=location.hash.slice(1);
+    if(h&&h!==S.pid&&ps.some(p=>p.id===h)){S.pid=h;$('proj').value=h;S.stage=null;S.last='';refresh()}});
+  await refresh(); 
+}
+async function openAdd(){
+  const c=await api('/api/candidates');
+  $('add').innerHTML=`<div class="card"><div class="title">Add a project</div>
+    <p class="meta">Pick a folder you already work in, or type a new one. The Edit Room finds its script, graph and keyframes and writes an editroom.json there.</p>
+    <div class="row"><select id="addpick" style="font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;min-width:280px">
+      <option value="">New folder…</option>${c.map(f=>`<option>${esc(f)}</option>`).join('')}</select>
+      <input id="addfolder" placeholder="filmmaking/my-new-film" style="font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:200px">
+      <input id="addtitle" placeholder="Title, like My new film" style="font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:200px"></div>
+    <p class="err" id="adderr"></p><div class="row"><button class="b g" onclick="doAdd()">Add project</button><button class="b" onclick="$('add').innerHTML=''">Cancel</button></div></div>`;
+  $('addpick').onchange=()=>{$('addfolder').value=$('addpick').value;$('addfolder').style.display=$('addpick').value?'none':''};
+}
+async function doAdd(){
+  const folder=$('addfolder').value.trim(); if(!folder){$('adderr').textContent='Pick a folder or type a new one.';return}
+  try{const r=await api('/api/add',{folder,title:$('addtitle').value});
+    $('add').innerHTML=''; const ps=await api('/api/projects');
+    $('proj').innerHTML=ps.map(p=>`<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('');
+    S.pid=r.id;$('proj').value=r.id;S.stage=null;S.last='';location.hash=r.id;toast('Project added');refresh();
+  }catch(e){$('adderr').textContent=e.message}
+}
+async function refresh(){
+  if(!S.pid){$('panel').innerHTML='<p class="meta">No projects yet. Add an editroom.json to a project folder.</p>';return}
+  const d=await api(`/api/project/${S.pid}`); const j=JSON.stringify(d);
+  if(j===S.last) return; S.last=j; S.data=d;
+  if(!S.stage) S.stage=ORDER.filter(n=>d.stages[n].open).find(n=>!d.stages[n].done)||'scenes';
+  draw();
+}
+function setData(d){S.data=d;S.last=JSON.stringify(d);draw()}
+
+async function approve(stage,item,on=true){
+  try{setData(await api('/api/approve',{project:S.pid,stage,item,on}))}catch(e){toast(e.message)}
+}
+async function approveAll(stage){
+  for(const it of S.data.stages[stage].items.filter(i=>!i.approved&&i.hash)) await approve(stage,it.id);
+}
+async function ask(kind,target,key){
+  const note=(S.drafts[key]||'').trim();
+  try{setData(await api('/api/request',{project:S.pid,kind,target,note}));delete S.drafts[key];toast('Sent to Claude');draw()}catch(e){toast(e.message)}
+}
+function note(key,ph){return `<textarea data-k="${esc(key)}" placeholder="${esc(ph)}">${esc(S.drafts[key]||'')}</textarea>`}
+function pill(it){return it.approved?'<span class="pill ok">Approved</span>':it.stale?'<span class="pill bad">Changed since you approved it</span>':it.hash?'<span class="pill wait">Waiting for you</span>':'<span class="pill bad">Not made yet</span>'}
+function approveBtn(stage,it){
+  if(!it.hash) return '';
+  return it.approved?`<button class="b" onclick="approve('${stage}','${esc(it.id)}',false)">Unapprove</button>`
+                   :`<button class="b p" onclick="approve('${stage}','${esc(it.id)}')">Approve</button>`;
+}
+const count=sg=>`${sg.items.filter(i=>i.approved).length} of ${sg.items.length} approved`;
+
+function draw(){
+  const d=S.data,st=d.stages; document.title=`Edit room · ${d.title}`;
+  $('steps').innerHTML=ORDER.map((n,i)=>{const sg=st[n];
+    const sub=!sg.open?'Locked':n==='render'?`${sg.rows.length} shots · ${sg.credits} credits`:sg.done?'All approved':sg.items.length?count(sg):'Nothing yet';
+    return `<button class="step ${sg.open?'':'locked'} ${sg.done?'done':''} ${S.stage===n&&!S.dept?'on':''}" onclick="S.stage='${n}';S.dept=false;draw()"><small>${i+1} · ${sub}</small><b>${NAMES[n]}</b></button>`}).join('');
+  const open=d.requests.filter(r=>r.status==='open').length;
+  $('reqs').textContent=open?`${open} request${open>1?'s':''} waiting for Claude`:'';
+  const sg=st[S.stage];
+  $('deptbtn').classList.toggle('p',S.dept);
+  if(S.dept) $('panel').innerHTML=depts();
+  else if(!sg.open){const prev=ORDER[ORDER.indexOf(S.stage)-1];
+    $('panel').innerHTML=`<div class="card locked-note">${NAMES[S.stage]} opens when every item in ${NAMES[prev]} is approved${prev==='graph'?' and the graph check shows 0 problems':''}.<br><br><button class="b" onclick="S.stage='${prev}';draw()">Go to ${NAMES[prev]}</button></div>`;
+  } else $('panel').innerHTML=({scenes,shots,cast,graph,render})[S.stage](d);
+  $('requests').innerHTML=requests(d);
+  document.querySelectorAll('textarea[data-k]').forEach(t=>t.oninput=()=>S.drafts[t.dataset.k]=t.value);
+}
+
+function empty(title,text,kind,key,ph,btn){
+  return `<div class="card"><div class="title">${title}</div><p class="meta">${text}</p>${note(key,ph)}<button class="b g" onclick="ask('${kind}','','${key}')">${btn}</button></div>`;
+}
+function footer(stage,what){
+  const sg=S.data.stages[stage]; if(!sg.items.length) return '';
+  return `<div class="card row"><span class="meta">${count(sg)}</span><span class="spacer"></span>${sg.done?'<span class="pill ok">Next stage is open</span>':`<button class="b" onclick="approveAll('${stage}')">Approve all ${what}</button>`}</div>`;
+}
+
+function scenes(d){
+  const items=d.stages.scenes.items;
+  if(!items.length) return empty('Start with the scenes','Claude writes every scene in full, word for word, into the scenes file. Nothing is summarised. Add anything you want in them, then send.','write_scenes','write_scenes','What the film is, what each scene must have','Ask Claude to write the scenes');
+  let g=null;
+  return items.map(it=>{const head=it.group!==g?(g=it.group,g?`<h2>${esc(g)}</h2>`:''):'';
+    return head+`<div class="card ${it.approved?'ok':''}"><div class="row"><span class="title">${esc(it.id)}</span><span class="spacer"></span>${pill(it)}</div>
+      <div class="body">${md(it.body)}</div>${note('scene:'+it.id,'A note for Claude on this scene')}
+      <div class="row">${approveBtn('scenes',it)}<button class="b" onclick="ask('rewrite_scene','${esc(it.id)}','scene:${esc(it.id)}')">Ask Claude to rewrite</button></div></div>`}).join('')+footer('scenes','scenes');
+}
+
+function shots(d){
+  const items=d.stages.shots.items;
+  const doc=d.stages.shots.doc;
+  if(!items.length) return empty('Break the scenes into shots',`Claude turns each approved scene into shots in the graph: time, length, lens, who and what is in each, and the state of every one of them.${doc?` The written plan in ${esc(doc.name)} is below, as it stands.`:''}`,'write_shots','write_shots','Anything about the shots: lengths, lenses, pace','Ask Claude to put the shots in the graph')
+    +(doc?`<div class="card"><div class="row"><span class="title">${esc(doc.name)}</span><span class="meta">the written shot plan, shown in full</span></div><div class="body">${md(doc.text)}</div></div>`:'');
+  const shown=['id','title','time','lens','place','characters','props','cut','heading','episode','episode_title','clip','line'];
+  let g=null;
+  return items.map(it=>{const r=it.record,head=it.group!==g?(g=it.group,`<h2>${esc(g)}${r.episode_title?' · '+esc(r.episode_title):''}</h2>`):'';
+    const extra=Object.entries(r).filter(([k])=>!shown.includes(k)).map(([k,v])=>`<div class="meta"><b>${esc(k)}:</b> ${esc(typeof v==='object'?JSON.stringify(v):v)}</div>`).join('');
+    const cols=['where','facing','doing','holding','look','condition'].filter(c=>it.states.some(s=>s[c]));
+    const tbl=it.states.length?`<table class="st"><tr><th>Who or what</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${it.states.map(s=>`<tr><td><b>${esc(s.entity)}</b></td>${cols.map(c=>`<td>${esc(s[c]||'')}</td>`).join('')}</tr>`).join('')}</table>`:'';
+    return head+`<div class="card ${it.approved?'ok':''}"><div class="row"><span class="title">${esc(it.id)} · ${esc(r.title||'')}</span><span class="spacer"></span>${pill(it)}</div>
+      <div class="meta">${[r.heading,r.time&&`${r.time} (${it.seconds.toFixed(1)} s)`,r.lens,r.place,r.cut].filter(Boolean).map(esc).join(' · ')}</div>
+      <div class="row" style="margin-top:6px">${(r.characters||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join('')}${(r.props||[]).map(c=>`<span class="chip" style="background:var(--amber-bg)">${esc(c)}</span>`).join('')}</div>
+      ${camera(it)}${extra}${tbl}${note('shot:'+it.id,'A note for Claude on this shot')}
+      <div class="row">${it.missing.length?`<span class="pill bad">Can't approve: missing ${esc(it.missing.join(', '))}</span>`:approveBtn('shots',it)}<button class="b" onclick="ask('rewrite_shot','${esc(it.id)}','shot:${esc(it.id)}')">Ask Claude to change this shot</button></div></div>`}).join('')+footer('shots','shots');
+}
+function camera(it){
+  const c=it.camera||{},xy=v=>Array.isArray(v)?`${v[0]}, ${v[1]} m`:v;
+  const rows=[['Shot size',c.size],['Angle',c.angle],['Lens',c.lens_mm&&`${c.lens_mm}mm${it.fov?` (${it.fov}° across)`:''}`],
+    ['Camera at',c.at&&xy(c.at)],['Height',c.height!=null&&c.height!==''?`${c.height} m`:''],['Points at',c.looks_at&&xy(c.looks_at)],
+    ['Movement',c.moves],['Framing',c.framing],['Focus',c.focus]];
+  return `<table class="st"><tr><th colspan="2">Camera</th></tr>${rows.map(([k,v])=>`<tr><td style="width:120px">${k}</td><td>${v?esc(v):'<span class="pill bad">missing</span>'}</td></tr>`).join('')}</table>`;
+}
+
+function cast(d){
+  const items=d.stages.cast.items,people=items.filter(i=>i.kind!=='keyframe'),keys=items.filter(i=>i.kind==='keyframe');
+  const card=it=>{const k=(it.kind==='keyframe'?'key:':'')+it.id;
+    const pic=it.kind==='keyframe'?(it.pictures.length?`<a href="${file(it.pictures[0])}" target="_blank"><img class="sheet" loading="lazy" src="${file(it.pictures[0])}" alt="Keyframe ${esc(it.name)}"></a>${it.pictures.length>1?`<div class="thumbs">${it.pictures.slice(1).map(p=>`<a href="${file(p)}" target="_blank" title="${esc(p)}"><img loading="lazy" src="${file(p)}" alt="Earlier version"></a>`).join('')}</div>`:''}`:'<div class="none">No keyframe yet</div>')
+      :(it.sheet?`<a href="${file(it.sheet)}" target="_blank"><img class="sheet" loading="lazy" src="${file(it.sheet)}" alt="Sheet of ${esc(it.name)}"></a>`:'<div class="none">No sheet yet</div>');
+    const kind=it.kind==='keyframe'?'make_keyframe':'make_sheet', has=it.kind==='keyframe'?it.pictures.length:it.sheet;
+    return `<div class="card ${it.approved?'ok':''}">${pic}<div class="row" style="margin-top:8px"><span class="title">${esc(it.name)}</span><span class="meta">${esc(it.kind==='keyframe'?it.title:it.kind)}</span><span class="spacer"></span>${pill(it)}</div>
+      ${it.description?`<p class="desc">${esc(it.description)}</p>`:''}${note(k,has?'What to change':'Anything it must have')}
+      <div class="row">${approveBtn('cast',it)}<button class="b" onclick="ask('${kind}','${esc(it.name)}','${esc(k)}')">${has?'Remake with this note':'Ask Claude to make it'}</button></div></div>`};
+  if(!people.length&&!keys.length) return empty('No cast yet','The cast comes from the people, props and places in the shots. Claude adds them to the graph and paints a sheet for each.','write_cast','write_cast','Looks, style, references','Ask Claude to make the cast');
+  return `<h2>People, props and places</h2><div class="grid">${people.map(card).join('')}</div><h2>Keyframes, one per shot</h2><div class="grid">${keys.map(card).join('')}</div>`+footer('cast','sheets and keyframes');
+}
+
+function graph(d){
+  const c=d.check,it=d.stages.graph.items[0];
+  if(!it) return empty('No graph yet','The graph holds every person, prop and place, where each is and what each holds, shot by shot.','write_graph','write_graph','Anything the graph must know','Ask Claude to build the graph');
+  const good=c.problems===0;
+  return `<div class="card ${it.approved?'ok':''}"><div class="row"><span class="title">Graph check</span><span class="pill ${good?'ok':'bad'}">${good?'0 problems':`${c.problems??'?'} problems`}</span><span class="spacer"></span>${pill(it)}</div>
+    <div class="meta">${esc(c.line)}</div>${good?'':`<pre class="body">${esc(c.full||'')}</pre>`}
+    ${note('graph','What is wrong in space or time')}<div class="row">${good?approveBtn('graph',it):''}<button class="b" onclick="ask('fix_graph','','graph')">Ask Claude to fix the graph</button></div></div>
+    ${c.view?`<iframe src="${file(c.view)}" title="Knowledge graph"></iframe>`:'<p class="meta">The graph page could not be built.</p>'}`;
+}
+
+function render(d){
+  const r=d.stages.render;
+  return `<div class="card"><div class="row"><span class="title">Render</span><span class="meta">${esc(r.model)} · ${r.rate} credits a second</span></div>
+    <table class="st"><tr><th>Shot</th><th>What</th><th>Length</th><th>Renders at</th><th>Credits</th></tr>
+    ${r.rows.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.title)}</td><td>${x.seconds.toFixed(1)} s</td><td>${x.render} s</td><td>${x.credits}</td></tr>`).join('')}
+    <tr><td></td><td><b>Total</b></td><td></td><td></td><td><b>${r.credits}</b></td></tr></table>
+    ${note('render','Anything for this render')}
+    <button class="b g" onclick="confirmRender()">Render ${r.rows.length} shots · ${r.credits} credits</button>
+    <p class="meta">This sends your go to Claude for exactly this price. Each shot runs the graph's preflight before it is rendered.</p></div>`;
+}
+function confirmRender(){const r=S.data.stages.render;
+  if(confirm(`Render ${r.rows.length} shots on ${r.model} for ${r.credits} credits?`)) ask('render','all','render')}
+
+async function toggleDept(){
+  S.dept=!S.dept;
+  if(S.dept) try{S.depts=await api('/api/departments')}catch(e){toast(e.message);S.dept=false}
+  draw();
+}
+const DPILL={'Covered':'ok','Partly':'wait','Gap':'bad'};
+function depts(){
+  const rows=S.depts?.rows||[], inl=t=>window.marked?marked.parseInline(t||''):esc(t);
+  const n=s=>rows.filter(r=>r.Status===s).length;
+  return `<div class="card"><div class="row"><span class="title">Departments</span><span class="meta">who does each film job on our films, for every project</span><span class="spacer"></span>
+      ${['Covered','Partly','Gap','Not needed'].map(s=>`<span class="pill ${DPILL[s]||''}" style="${DPILL[s]?'':'background:var(--locked)'}">${n(s)} ${s.toLowerCase()}</span>`).join(' ')}</div>
+    <p class="meta">From golden-books/departments/GOLDEN-BOOK.md; change it there. Covered: a book or skill says how and a check enforces it. Partly: a method, nothing checks it. Gap: no owner yet.</p>
+    <table class="st"><tr><th>Department</th><th>What it owns</th><th>Ours</th><th>Enforced by</th><th>Status</th></tr>
+    ${rows.map(r=>`<tr><td><b>${esc(r.Department)}</b><div class="meta">${esc(r.Roles)}</div></td><td>${esc(r['What it owns'])}</td><td>${inl(r.Ours)}</td><td>${inl(r['Enforced by'])}</td>
+      <td><span class="pill ${DPILL[r.Status]||''}" style="${DPILL[r.Status]?'':'background:var(--locked)'}">${esc(r.Status)}</span></td></tr>`).join('')}</table></div>
+    ${S.depts?.gaps?`<div class="card"><div class="title">Gaps to close</div><div class="body">${md(S.depts.gaps)}</div></div>`:''}`;
+}
+
+function requests(d){
+  if(!d.requests.length) return '';
+  const rows=[...d.requests].reverse().map(r=>`<tr><td>#${r.id}</td><td>${esc(r.at)}</td><td>${esc(r.kind.replace('_',' '))} ${esc(r.target)}</td><td>${esc(r.note)}</td><td>${r.status==='open'?'<span class="pill wait">Waiting for Claude</span>':`<span class="pill ok">Done</span> ${esc(r.reply)}`}</td></tr>`).join('');
+  return `<details class="req" ${d.requests.some(r=>r.status==='open')?'open':''}><summary>Requests to Claude (${d.requests.length})</summary><p class="meta">A Claude session that is watching the Edit Room picks these up within seconds. If one stays waiting, tell any Claude session "check the edit room".</p><table class="st"><tr><th></th><th>When</th><th>What</th><th>Your note</th><th>Status</th></tr>${rows}</table></details>`;
+}
+boot().catch(e=>$('panel').innerHTML=`<p class="err">${esc(e.message)}</p>`);
+</script>
+</body></html>
