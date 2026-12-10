@@ -221,7 +221,7 @@ function cast(d){
     const kind=it.kind==='keyframe'?'make_keyframe':'make_sheet', has=it.kind==='keyframe'?it.pictures.length:it.sheet;
     return `<div class="card ${it.approved?'ok':''}">${pic}<div class="row" style="margin-top:8px"><span class="title">${esc(it.name)}</span><span class="meta">${esc(it.kind==='keyframe'?it.title:it.kind)}</span><span class="spacer"></span>${pill(it)}</div>
       ${it.description?`<p class="desc">${esc(it.description)}</p>`:''}${note(k,has?'What to change':'Anything it must have')}
-      <div class="row">${approveBtn('cast',it)}<button class="b" onclick="ask('${kind}','${esc(it.name)}','${esc(k)}')">${has?'Remake with this note':'Ask Claude to make it'}</button></div></div>`};
+      <div class="row">${approveBtn('cast',it)}<span class="pill">Making sheets and keyframes is off in this demo</span></div></div>`};
   if(!people.length&&!keys.length) return empty('No cast yet','The cast comes from the people, props and places in the shots. Claude adds them to the graph and paints a sheet for each.','write_cast','write_cast','Looks, style, references','Ask Claude to make the cast');
   return `<h2>People, props and places</h2><div class="grid">${people.map(card).join('')}</div><h2>Keyframes, one per shot</h2><div class="grid">${keys.map(card).join('')}</div>`+footer('cast','sheets and keyframes');
 }
@@ -242,12 +242,9 @@ function render(d){
     <table class="st"><tr><th>Shot</th><th>What</th><th>Length</th><th>Renders at</th><th>Credits</th></tr>
     ${r.rows.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.title)}</td><td>${x.seconds.toFixed(1)} s</td><td>${x.render} s</td><td>${x.credits}</td></tr>`).join('')}
     <tr><td></td><td><b>Total</b></td><td></td><td></td><td><b>${r.credits}</b></td></tr></table>
-    ${note('render','Anything for this render')}
-    <button class="b g" onclick="confirmRender()">Render ${r.rows.length} shots · ${r.credits} credits</button>
-    <p class="meta">This sends your go to Claude for exactly this price. Each shot runs the graph's preflight before it is rendered.</p></div>`;
+    <div style="margin-top:12px;padding:12px 14px;border:3px solid #141414;border-radius:12px;background:#FF5533;color:#141414;font-weight:700">Rendering is switched off in this public demo. In the real Edit Room this button spends Higgsfield credits, so it only runs on the owner's own machine, on his go, at the price shown.</div></div>`;
 }
-function confirmRender(){const r=S.data.stages.render;
-  if(confirm(`Render ${r.rows.length} shots on ${r.model} for ${r.credits} credits?`)) ask('render','all','render')}
+function confirmRender(){toast('Rendering is switched off in this public demo.')} // ponytail: no render path exists in the demo
 
 async function toggleDept(){
   S.dept=!S.dept;

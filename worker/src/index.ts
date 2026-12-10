@@ -37,6 +37,8 @@ function task(path: string, b: Record<string, unknown>): string | { error: strin
   const note = typeof b.note === "string" ? b.note.trim().slice(0, MAX_NOTE) : "";
   const target = typeof b.target === "string" ? b.target : "";
   if (path === "/edit-room") {
+    // Generation would spend the owner's Higgsfield credits in the real Edit Room: never from the public demo.
+    if (b.kind === "render" || b.kind === "make_sheet" || b.kind === "make_keyframe") return { error: "Rendering and picture generation are switched off in the public demo." };
     const ask = note ? `The visitor's note: ${note}` : "The visitor left no note: suggest the single most useful improvement.";
     if (b.kind === "rewrite_scene") {
       if (!(target in F.scenes)) return { error: "Unknown scene." };
