@@ -359,3 +359,8 @@
   .nowcard:hover, .linkcard:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
   @media (max-width: 980px) { .about-split { grid-template-columns: 1fr; } .now, .awards { grid-template-columns: 1fr 1fr; } .links-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .now, .awards, .edu, .links-grid { grid-template-columns: 1fr; } }
+
+  @media (max-width: 900px) { header nav a .long { display: none; } }
+
+  .door-art.quad { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3px; background: var(--ink); height: 100%; min-height: 0; }
+  .door-art.quad img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center; }
