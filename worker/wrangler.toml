@@ -9,3 +9,6 @@ ALLOWED_ORIGINS = "https://drocobeth.github.io,http://localhost:8790"
 [[kv_namespaces]]
 binding = "LIMITS"
 id = "8994682df02a4c678401b9d4a79e3511"
+
+[ai]
+binding = "AI"

@@ -62,7 +62,7 @@ details.req summary{cursor:pointer;color:var(--muted);font-size:14px}
 @media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}header{flex-wrap:wrap}header select{min-width:0;width:100%}}
 </style></head>
 <body>
-<div style="position:sticky;top:0;z-index:99;background:#FFC22E;color:#141414;border-bottom:3px solid #141414;font:700 14px/1.4 system-ui;padding:10px 16px;text-align:center">Read-only demo with Shaadi ke Laddu's real scenes, shots, sheets, keyframes and story map. Every stage is open for browsing; in the real Edit Room each one stays locked until the one before is approved. The rewrite and fix buttons ask Claude live (one question an hour). <a href="../../engineering.html#tools" style="color:#141414">Back to the portfolio</a></div>
+<div style="position:sticky;top:0;z-index:99;background:#FFC22E;color:#141414;border-bottom:3px solid #141414;font:700 14px/1.4 system-ui;padding:10px 16px;text-align:center">Read-only demo with Shaadi ke Laddu's real scenes, shots, sheets, keyframes and story map. Every stage is open for browsing; in the real Edit Room each one stays locked until the one before is approved. The rewrite and fix buttons ask Claude live (one question an hour), and each shot's keyframe card can paint one free keyframe a day. <a href="../../engineering.html#tools" style="color:#141414">Back to the portfolio</a></div>
 <header><h1>Edit room</h1><select id="proj" aria-label="Project"></select><button class="b" onclick="openAdd()">+ Add project</button><button class="b" id="deptbtn" onclick="toggleDept()">Departments</button><span class="spacer"></span><span id="reqs" class="meta"></span></header>
 <main><div id="add"></div><div class="steps" id="steps"></div><div id="panel"><p class="meta">Loading…</p></div><div id="requests"></div></main>
 <div class="toast" id="toast"></div>
@@ -82,6 +82,15 @@ const CLAUDE='https://portfolio-claude.drocosaad.workers.dev'; // the portfolio-
 function showReply(t){let b=$('reply');if(!b){b=document.createElement('div');b.id='reply';b.style.cssText='position:fixed;right:18px;bottom:18px;max-width:520px;max-height:60vh;overflow:auto;z-index:100;background:#fff;border:3px solid #141414;border-radius:16px;box-shadow:6px 6px 0 #141414;padding:16px 18px;font:15px/1.5 system-ui;white-space:pre-wrap';document.body.appendChild(b)}
   b.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px;font-weight:800;margin-bottom:6px"><span>Claude (Haiku 5.5)</span><button onclick="this.closest(\'#reply\').remove()" style="border:0;background:none;font:inherit;cursor:pointer">✕</button></div>';
   b.appendChild(document.createTextNode(t))}
+async function makeKeyframe(shot,key){
+  showReply('Painting a keyframe for '+shot+' from its cast sheets… (about 10 to 30 seconds)');
+  try{const r=await fetch(CLAUDE+'/keyframe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target:shot,note:(S.drafts[key]||'').trim()})});
+    const j=await r.json(); if(!j.image) return showReply(j.error||'No image.');
+    showReply('Keyframe for '+shot+', painted by FLUX.2 [klein] 4B on Cloudflare (free) from: '+j.refs.join(', ')+'.');
+    const img=new Image(); img.src=j.image; img.alt='Generated keyframe for '+shot; img.style.cssText='display:block;width:100%;margin-top:10px;border:3px solid #141414;border-radius:12px';
+    $('reply').appendChild(img)}
+  catch(e){showReply("The live demo isn't reachable right now.")}
+}
 async function api(path,body){
   if(path==='/api/request'){
     if(!['rewrite_scene','rewrite_shot','fix_graph'].includes(body.kind)) throw new Error("The demo doesn't make pictures or renders. In the real Edit Room this button queues the job for Claude.");
@@ -221,7 +230,7 @@ function cast(d){
     const kind=it.kind==='keyframe'?'make_keyframe':'make_sheet', has=it.kind==='keyframe'?it.pictures.length:it.sheet;
     return `<div class="card ${it.approved?'ok':''}">${pic}<div class="row" style="margin-top:8px"><span class="title">${esc(it.name)}</span><span class="meta">${esc(it.kind==='keyframe'?it.title:it.kind)}</span><span class="spacer"></span>${pill(it)}</div>
       ${it.description?`<p class="desc">${esc(it.description)}</p>`:''}${note(k,has?'What to change':'Anything it must have')}
-      <div class="row">${approveBtn('cast',it)}<span class="pill">Making sheets and keyframes is off in this demo</span></div></div>`};
+      <div class="row">${approveBtn('cast',it)}${kind==='make_keyframe'?`<button class="b g" onclick="makeKeyframe('${esc(it.name)}','${esc(k)}')">Make a keyframe · free, one a day</button>`:'<span class="pill">Making sheets is off in this demo</span>'}</div></div>`};
   if(!people.length&&!keys.length) return empty('No cast yet','The cast comes from the people, props and places in the shots. Claude adds them to the graph and paints a sheet for each.','write_cast','write_cast','Looks, style, references','Ask Claude to make the cast');
   return `<h2>People, props and places</h2><div class="grid">${people.map(card).join('')}</div><h2>Keyframes, one per shot</h2><div class="grid">${keys.map(card).join('')}</div>`+footer('cast','sheets and keyframes');
 }

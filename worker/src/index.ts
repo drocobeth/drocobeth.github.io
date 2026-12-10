@@ -8,12 +8,13 @@ interface Env {
   ANTHROPIC_API_KEY: string;
   LIMITS: KVNamespace;
   ALLOWED_ORIGINS: string;
+  AI: Ai;
 }
 
 type Film = {
   geography: string;
   scenes: Record<string, string>;
-  shots: Record<string, Record<string, unknown>>;
+  shots: Record<string, Record<string, unknown> & { refs?: [string, string][] }>;
   cast: Record<string, { kind: string; description: string }>;
 };
 const F = film as unknown as Film;
@@ -22,6 +23,12 @@ const MODEL = "claude-haiku-5-5"; // owner's pick for the public demo
 const MAX_NOTE = 600;
 const MAX_PROMPT = 3000;
 const HOUR = 3600;
+const DAY = 86400;
+// Keyframes: free FLUX.2 [klein] 4B on Workers AI. One per visitor a day, and a site-wide cap that keeps us inside
+// the free 10,000 neurons a day (about 125 neurons a keyframe with four reference sheets).
+const IMAGE_MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
+const SITE = "https://drocobeth.github.io/";
+const SITE_DAILY_CAP = 60;
 
 const SYSTEM = `You are the assistant inside the Edit Room, a film tool, answering a visitor on a public, read-only demo.
 The film is Shaadi ke Laddu, a 1975 Indian wedding comedy made with AI video models. Use only the film data you are given;
@@ -94,6 +101,54 @@ async function visitorKey(ip: string): Promise<string> {
   return "ip:" + [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 
+
+async function keyframe(req: Request, env: Env, b: Record<string, unknown>, origin: string): Promise<Response> {
+  const target = typeof b.target === "string" ? b.target : "";
+  const shot = F.shots[target];
+  if (!shot) return reply({ error: "Pick a shot." }, 400, origin);
+  const note = typeof b.note === "string" ? b.note.trim().slice(0, 200) : "";
+
+  const visitor = "img:" + (await visitorKey(req.headers.get("CF-Connecting-IP") ?? "unknown")).slice(3);
+  if (await env.LIMITS.get(visitor)) return reply({ error: "One keyframe a day per visitor. Please come back tomorrow." }, 429, origin);
+  const today = "imgcount:" + new Date().toISOString().slice(0, 10);
+  const used = Number((await env.LIMITS.get(today)) ?? 0);
+  if (used >= SITE_DAILY_CAP) return reply({ error: "Today's free keyframes are used up. Please try tomorrow." }, 429, origin);
+  await env.LIMITS.put(visitor, "1", { expirationTtl: DAY });
+  await env.LIMITS.put(today, String(used + 1), { expirationTtl: 2 * DAY }); // ponytail: KV count is approximate; the cap sits well under the free allowance
+
+  const refs = shot.refs ?? [];
+  const form = new FormData();
+  for (const [i, [, path]] of refs.entries()) {
+    const r = await fetch(SITE + path);
+    if (r.ok) form.append(`input_image_${i}`, await r.blob());
+  }
+  const who = refs.map(([name], i) => `Image ${i} shows ${name}: keep it exactly as shown.`).join(" ");
+  const prompt = [
+    `One still frame from Shaadi ke Laddu, a 1975 Indian wedding comedy film. Shot ${target}: ${shot.title ?? ""}.`,
+    shot.first_frame ? `The frame: ${shot.first_frame}.` : "",
+    shot.place ? `Place: ${shot.place}.` : "",
+    who,
+    note ? `Visitor's note: ${note}.` : "",
+    "Photoreal and cinematic, warm afternoon light, 16:9 landscape. No text, no letters, no watermark.",
+  ].join(" ").slice(0, 1800);
+  form.append("prompt", prompt);
+  form.append("width", "1024");
+  form.append("height", "576");
+
+  try {
+    const body = new Response(form);
+    // ponytail: multipart input is not in the generated Ai types yet
+    const out = (await (env.AI as unknown as { run: (m: string, i: unknown) => Promise<{ image?: string }> }).run(IMAGE_MODEL, {
+      multipart: { body: body.body, contentType: body.headers.get("content-type") },
+    }));
+    if (!out.image) throw new Error("no image");
+    return reply({ image: "data:image/jpeg;base64," + out.image, refs: refs.map(([n]) => n) }, 200, origin);
+  } catch {
+    await env.LIMITS.delete(visitor); // a failed paint doesn't use up the visitor's day
+    return reply({ error: "The free image model is busy or out for today. Please try later." }, 503, origin);
+  }
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const origin = req.headers.get("Origin") ?? "";
@@ -108,6 +163,7 @@ export default {
     } catch {
       return reply({ error: "Bad request." }, 400, origin);
     }
+    if (new URL(req.url).pathname === "/keyframe") return keyframe(req, env, body, origin);
     const t = task(new URL(req.url).pathname, body);
     if (typeof t !== "string") return reply(t, 400, origin);
 
