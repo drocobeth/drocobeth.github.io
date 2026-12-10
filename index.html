@@ -3,222 +3,495 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saad Anwer: software engineer, AI builder, AI filmmaker</title>
-<meta name="description" content="Saad Anwer is a software engineer at Amazon who builds AI products and makes AI films: The ShortFlix, films on Higgsfield, and the tooling behind them.">
+<title>Saad Anwer · AI products and AI films</title>
+<meta name="description" content="Saad Anwer is a software engineer at Amazon who builds AI products and makes AI films: The ShortFlix, six films on Higgsfield, and the tooling behind them.">
+<meta property="og:title" content="Saad Anwer · AI products and AI films">
+<meta property="og:description" content="Software engineer at Amazon. I build AI products and make AI films.">
+<meta name="theme-color" content="#14110F">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAF6F1; --ink: #2A2420; --muted: #6B5F57; --line: #E6DBCF;
-    --accent: #894E3E; --tint: #F3EAE1;
+    --bg: #14110F; --surface: #1E1915; --surface-2: #29221D;
+    --line: rgba(244, 236, 226, 0.10); --fg: #F4ECE2; --muted: #B3A598;
+    --accent: #F08A5D; --on-accent: #1A100B;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --body: "DM Sans", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --r: 16px;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main, header, footer { max-width: 780px; margin: 0 auto; padding: 0 22px; }
-  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.25; }
-  h1 { font-size: 2.4rem; margin: 64px 0 8px; }
-  h2 { font-size: 1.55rem; margin: 64px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
-  h3 { font-size: 1.15rem; margin: 30px 0 4px; }
-  p { margin: 10px 0; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover, a:focus-visible { text-decoration: underline; }
-  ul { padding-left: 20px; margin: 10px 0; }
-  li { margin: 6px 0; }
-  .lede { font-size: 1.12rem; }
-  .muted, .meta { color: var(--muted); }
-  .meta { font-size: 0.93rem; margin: 0; }
-  nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 22px 0 0; font-size: 0.95rem; }
-  .intro-sub { color: var(--muted); margin-top: 4px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 18px 0; }
-  .card { background: var(--tint); border-radius: 10px; padding: 16px 18px; }
-  .card h3 { margin: 0 0 6px; }
-  .card p { margin: 6px 0; font-size: 0.95rem; }
-  .card .links { font-size: 0.92rem; margin-top: 10px; }
-  .role { margin-top: 30px; }
-  .role h3 { margin: 0; }
-  .tag { display: inline-block; background: var(--tint); border-radius: 6px; padding: 1px 8px; font-size: 0.88rem; margin: 2px 4px 2px 0; }
-  dl { margin: 10px 0; }
-  dt { font-weight: 600; margin-top: 10px; }
-  dd { margin: 2px 0 0; color: var(--muted); }
-  footer { padding-top: 40px; padding-bottom: 60px; color: var(--muted); font-size: 0.9rem; }
-  @media (max-width: 520px) { h1 { font-size: 2rem; margin-top: 40px; } body { font-size: 16px; } }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 8px; z-index: 100; }
+  .skip:focus { left: 8px; }
+
+  /* top bar */
+  .bar { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font: 600 1.05rem var(--display); text-decoration: none; letter-spacing: -0.01em; }
+  .brand span { color: var(--accent); }
+  .bar nav { display: flex; gap: 4px; }
+  .bar nav a { text-decoration: none; color: var(--muted); font-size: 0.95rem; padding: 10px 12px; border-radius: 10px; transition: color .2s, background .2s; }
+  .bar nav a:hover { color: var(--fg); background: var(--surface); }
+  @media (max-width: 760px) { .bar nav a:not(.keep) { display: none; } }
+
+  /* type */
+  .label { font: 500 0.78rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; margin: 0; }
+  h1 { font-size: clamp(2.7rem, 5.6vw, 4.7rem); line-height: 0.98; font-weight: 700; }
+  h1 em { font-style: normal; color: var(--accent); }
+  h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; font-weight: 700; }
+  h3 { font-size: 1.35rem; line-height: 1.2; font-weight: 600; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 600 0.98rem var(--body); text-decoration: none; transition: transform .2s var(--ease), background .2s, border-color .2s; cursor: pointer; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: #F49B73; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--fg); }
+  .btn-ghost:hover { border-color: var(--muted); }
+  .btn:active { transform: scale(0.97); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* hero */
+  .hero { padding-top: 88px; padding-bottom: 72px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 0 64px; align-items: center; }
+  .collage { display: grid; gap: 14px; }
+  .collage a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1000 / 434; }
+  .collage a:nth-child(2) { margin: 0 56px 0 -56px; }
+  .collage img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+  .collage a:hover img { transform: scale(1.04); }
+  @media (max-width: 980px) { .hero { grid-template-columns: 1fr; } .collage { display: none; } }
+  .hero .lede { margin: 28px 0 34px; }
+  .stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-top: 72px; }
+  .stat { background: var(--bg); padding: 24px 22px; }
+  .stat b { display: block; font: 700 clamp(1.9rem, 3.4vw, 2.6rem)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .stat span { display: block; margin-top: 10px; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } .hero { padding-top: 64px; } }
+
+  /* sections */
+  section.block { padding-top: 96px; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 40px; }
+  .head p { max-width: 46ch; margin: 0; color: var(--muted); }
+  .head .label { color: var(--accent); margin: 0 0 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chips li { font: 500 0.78rem var(--mono); color: var(--fg); background: var(--surface-2); border-radius: 999px; padding: 6px 12px; }
+
+  /* shortflix */
+  .feature { overflow: hidden; }
+  .feature .text { padding: 40px; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 8px 56px; align-items: start; }
+  .feature .text h3 { font-size: 2rem; margin-bottom: 20px; }
+  .feature .shot { background: var(--surface-2); padding: 36px 36px 0; }
+  .browser { border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid var(--line); border-bottom: 0; }
+  .browser img { width: 100%; max-height: 520px; object-fit: cover; object-position: top; }
+  .browser .dots { display: flex; gap: 6px; padding: 10px 12px; background: #0F0C0A; }
+  .browser .dots i { width: 9px; height: 9px; border-radius: 50%; background: #3A312A; }
+  .ticks { list-style: none; padding: 0; margin: 0; }
+  .ticks li { position: relative; padding-left: 26px; margin: 10px 0; color: var(--muted); }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 12px; height: 2px; background: var(--accent); }
+  .ticks strong { color: var(--fg); font-weight: 600; }
+  .split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .mini { padding: 24px; }
+  .mini b { display: block; font: 700 1.9rem/1.05 var(--display); letter-spacing: -0.03em; margin-bottom: 8px; }
+  .mini b small { font-size: 1rem; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+  .mini p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  @media (max-width: 900px) { .feature .text { grid-template-columns: 1fr; padding: 28px; } .feature .shot { padding: 20px 20px 0; } .split { grid-template-columns: 1fr; } }
+
+  /* films */
+  .films { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .film { overflow: hidden; display: flex; flex-direction: column; transition: transform .3s var(--ease), border-color .3s; }
+  .film:hover { transform: translateY(-4px); border-color: rgba(240, 138, 93, 0.45); }
+  .film .poster { aspect-ratio: 1000 / 434; overflow: hidden; background: var(--surface-2); }
+  .film .poster img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+  .film:hover .poster img { transform: scale(1.04); }
+  .film .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .film h3 { margin-bottom: 8px; }
+  .film p { color: var(--muted); font-size: 0.96rem; }
+  .film .chips { margin: 4px 0 18px; }
+  .film .links { margin-top: auto; display: flex; gap: 18px; }
+  .film .links a, .textlink { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--accent); }
+  .film .links a:hover, .textlink:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .film .links svg, .textlink svg { width: 16px; height: 16px; }
+  .post { margin-top: 20px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; text-decoration: none; transition: border-color .3s; }
+  .post:hover { border-color: rgba(240, 138, 93, 0.45); }
+  .post h3 { max-width: 30ch; }
+  @media (max-width: 980px) { .films { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .films { grid-template-columns: 1fr; } .post { padding: 24px; } }
+
+  /* tools */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .tool { padding: 32px; }
+  .tool h3 { font-size: 1.6rem; margin-bottom: 12px; }
+  .tool > p { color: var(--muted); }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0; }
+  .nums div { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
+  .nums b { display: block; font: 700 1.6rem/1 var(--display); }
+  .nums span { font-size: 0.85rem; color: var(--muted); }
+  .term { background: #0F0C0A; border-radius: 12px; padding: 18px 20px; font: 500 0.84rem/1.9 var(--mono); color: var(--muted); }
+  .term .no { color: var(--accent); }
+  .steps { list-style: none; padding: 0; margin: 22px 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s, decimal-leading-zero); font: 500 0.8rem var(--mono); color: var(--accent); width: 26px; }
+  .steps li span { flex: 1; font-weight: 500; }
+  .steps svg { width: 16px; height: 16px; color: var(--muted); }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } .tool { padding: 26px; } }
+
+  /* gpu */
+  .gpu { padding: 32px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 8px; }
+  .tiles div { background: var(--surface-2); border-radius: 12px; padding: 18px; }
+  .tiles b { display: block; font: 700 1.75rem/1 var(--display); letter-spacing: -0.02em; margin-bottom: 10px; }
+  .tiles span { font-size: 0.9rem; color: var(--muted); line-height: 1.45; display: block; }
+  .oss { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; }
+  .oss .card { padding: 24px; }
+  .oss h3 { font-size: 1.15rem; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .oss h3 a { text-decoration: none; }
+  .oss h3 a:hover { color: var(--accent); }
+  .oss .by { font: 500 0.75rem var(--mono); color: var(--muted); }
+  .oss p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, 1fr); } .oss { grid-template-columns: 1fr; } .gpu { padding: 26px; } }
+
+  /* experience */
+  .job { display: grid; grid-template-columns: 220px 1fr; gap: 24px 48px; padding: 36px 0; border-top: 1px solid var(--line); }
+  .job .when { font: 500 0.85rem var(--mono); color: var(--muted); padding-top: 6px; }
+  .job .when b { display: block; font: 600 1.05rem var(--display); color: var(--fg); margin-bottom: 4px; letter-spacing: -0.01em; }
+  .job h3 { margin-bottom: 12px; }
+  .job > div > p { color: var(--muted); }
+  .wins { list-style: none; padding: 0; margin: 20px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .wins { grid-template-columns: 1fr; } }
+  .wins li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; color: var(--muted); font-size: 0.97rem; }
+  .wins li strong { display: block; font: 700 1.25rem var(--display); color: var(--fg); letter-spacing: -0.01em; margin-bottom: 4px; }
+  .callout { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; margin: 22px 0; }
+  .callout p { color: var(--fg); margin-bottom: 8px; }
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
+  .skills .card { padding: 22px; }
+  .skills h3 { font-size: 1rem; margin-bottom: 12px; color: var(--muted); font-family: var(--mono); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; }
+  @media (max-width: 760px) { .job { grid-template-columns: 1fr; gap: 8px; } .skills { grid-template-columns: 1fr; } }
+
+  /* contact */
+  .contact { margin: 110px 0 0; padding: 56px 48px; text-align: left; }
+  .contact h2 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin-bottom: 18px; }
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 640px) { .contact { padding: 36px 26px; } }
+
+  /* motion */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .film, .film .poster img, .btn { transition: none; }
+    .film:hover, .film:hover .poster img { transform: none; }
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <h1>Saad Anwer</h1>
-  <p class="intro-sub">Software engineer at Amazon. I build AI products and make AI films.</p>
-  <p class="lede">I've been at Amazon since 2023, after two years as a machine learning engineer at Infineon and a master's in computer science at Arizona State. On my own time I build <a href="https://theshortflix.com">The ShortFlix</a>, a free home for mini-series and short films, and I make short films with AI video models, along with the tools that keep them consistent.</p>
-  <nav aria-label="Sections">
-    <a href="#shortflix">The ShortFlix</a>
-    <a href="#films">AI films</a>
-    <a href="#tooling">Film tooling</a>
-    <a href="#gpu">GPU pipeline</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Saad Anwer<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#shortflix">ShortFlix</a>
+      <a href="#films">Films</a>
+      <a href="#tools">Tools</a>
+      <a href="#experience">Experience</a>
+      <a class="keep" href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
-<main>
+<main id="main">
 
-<section id="shortflix">
-  <h2>The ShortFlix</h2>
-  <p class="meta"><a href="https://theshortflix.com">theshortflix.com</a> · web, iPhone and Android · built since October 2026</p>
-  <p>The ShortFlix finds the mini-series, short dramas and short films that creators post on YouTube and puts every episode in order. It's free, and you don't need an account to watch. Every video plays in YouTube's own embedded player, so the site stores no video and pays nothing for video bandwidth.</p>
-  <ul>
-    <li><strong>Size:</strong> in December 2026 the live sitemap listed 2,745 series pages, 5,567 film pages and 1,170 creator pages, across English, Chinese, Spanish, Arabic and Indian languages.</li>
-    <li><strong>How it's built:</strong> ingestion jobs read the YouTube Data API into PostgreSQL 17 and Meilisearch on a Google Cloud machine. A TypeScript API on Cloud Run serves them, and a Hono backend on Cloudflare Pages draws real HTML pages for search engines and feeds a React web app, a SwiftUI iPhone app and an Android app.</li>
-    <li><strong>Search:</strong> keyword and meaning together. Gemini Embedding 2 vectors are ranked by Meilisearch alongside the keyword matches, and "More like this" uses the same vectors.</li>
-    <li><strong>AI in the catalog:</strong> Qwen 3.5 4B decides whether two groups of uploads are the same show and tags genres and tropes, with a yes/no check on every trope. Gemini watches three 5-second clips of each first episode to hear the language and flag AI-made series. DeepSeek V4 Flash reads captions and translates synopses into English.</li>
-    <li><strong>Model or rule:</strong> I measured every AI step against plain rules and small classifiers on labelled examples, and kept whichever won. A name rule beat the model at "which show is this?" (96% against 67%), so the rule replaced it. For cast and crew credits, rules reached 0.991 precision on held-out series against the model's 0.921.</li>
-    <li>About 530 merged pull requests since October 2026, written with Claude Code as my pair.</li>
-  </ul>
+<section class="hero wrap" id="top">
+  <div>
+  <p class="label">Software engineer · AI builder · AI filmmaker</p>
+  <h1>I build AI products and make <em>AI films.</em></h1>
+  <p class="lede">I'm a software engineer at Amazon. Before that I spent two years as a machine learning engineer at Infineon and did my master's in computer science at Arizona State. On my own time I build The ShortFlix, a free home for mini-series and short films, and I make short films with AI video models, with tools of my own that keep characters and props consistent from shot to shot.</p>
+  <div class="row">
+    <a class="btn btn-primary" href="#films"><svg aria-hidden="true"><use href="#play"/></svg>Watch my films</a>
+    <a class="btn btn-ghost" href="#experience"><svg aria-hidden="true"><use href="#down"/></svg>Experience</a>
+  </div>
+  </div>
+  <div class="collage" aria-label="Film posters">
+    <a href="https://higgsfield.ai/@sandwerm/projects/created"><img src="img/created.jpg" width="1000" height="434" alt="Created"></a>
+    <a href="https://higgsfield.ai/@sandwerm/projects/@id__63e76494-30d9-4504-ba3f-ca823cb05e55"><img src="img/kindling.jpg" width="1000" height="434" alt="Kindling"></a>
+    <a href="https://higgsfield.ai/@sandwerm/projects/eagle-and-the-sparrows"><img src="img/eagle-and-the-sparrows.jpg" width="1000" height="434" alt="Eagle and the Sparrows"></a>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><b>$2.4B</b><span>in GMS on the Amazon platform I own and operate</span></div>
+    <div class="stat"><b>2,745</b><span>series with their own page on The ShortFlix</span></div>
+    <div class="stat"><b>6</b><span>AI films on Higgsfield, each with a making-of</span></div>
+    <div class="stat"><b>530</b><span>merged pull requests on The ShortFlix since October</span></div>
+  </div>
 </section>
 
-<section id="films">
-  <h2>AI films</h2>
-  <p class="meta">Projects and making-of posts on <a href="https://higgsfield.ai/@sandwerm">Higgsfield, @sandwerm</a></p>
-  <p>I make short films with AI video models, and for each one I write up what went wrong and how I fixed it, with the numbers.</p>
-  <div class="grid">
-    <article class="card">
-      <h3>Created</h3>
-      <p>A 9-minute, 55-second animated short. In 2076 a scarred war robot walks through a dead city to an old carver's room and asks who made it.</p>
-      <p>38 days, about 75 versions and 490 written reviews of what the models made: 375 passes, 115 fails.</p>
-      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/created">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/created-what-115-failed-takes-taught-me-about-making-a-10-minute-ai-film">Making-of</a></p>
-    </article>
-    <article class="card">
-      <h3>Kindling</h3>
-      <p>The home-invasion fight from GTA 6, rebuilt as live action in 48 hours for Higgsfield's RUN:TIME hackathon.</p>
-      <p>Almost every fix repaired the footage I had instead of generating it again. One bad join was fixed with a 2-second clip for 4 credits.</p>
-      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/@id__63e76494-30d9-4504-ba3f-ca823cb05e55">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/kindling-a-gta-6-fight-rebuilt-as-live-action-in-48-hours">Making-of</a></p>
-    </article>
-    <article class="card">
-      <h3>Shaadi ke Laddu</h3>
-      <p>A 1975 wedding comedy, also made in 48 hours for RUN:TIME. The groom is a giant, the bride needs a stepladder, and his ex comes for the laddus.</p>
-      <p>Every shot was blocked in 3D, with measurements, before a credit was spent.</p>
-      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/@id__0cc497b8-0d83-4ada-aade-850e148c35f7">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/shaadi-ke-laddu-a-1975-wedding-comedy-and-every-fix-behind-it">Making-of</a></p>
-    </article>
-    <article class="card">
-      <h3>The Timeline</h3>
-      <p>A 2-minute vertical cartoon: 16 places we've been together, April 2023 to December 2026, on a map of the US.</p>
-      <p>Animated with MAGI-2 in Frames mode from GPT Image keyframes; map and edit in code with HyperFrames.</p>
-      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/the-timeline">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/how-i-turned-16-places-we-ve-been-into-a-2-minute-cartoon-with-magi-2">Making-of</a></p>
-    </article>
-    <article class="card">
-      <h3>Eagle and the Sparrows</h3>
-      <p>A 9.6-second action cartoon from three Seedance 2.5 clips. Every keyframe was painted from one master frame, so the eagle stays the same bird.</p>
-      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/eagle-and-the-sparrows">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/eagle-and-the-sparrows-a-10-second-action-cartoon-from-3-seedance-2-5-clips">Making-of</a></p>
-    </article>
-    <article class="card">
-      <h3>Dance It Off</h3>
-      <p>Style transfer with Higgsfield Genjutsu: one character picture and one 22.7-second dance video, no prompt, and the whole reel redrawn around my character.</p>
-      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/dance-it-off">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/dance-it-off-ai-style-transfer-with-genjutsu">Making-of</a></p>
-    </article>
+<section class="block wrap" id="shortflix">
+  <div class="head reveal">
+    <div><p class="label">01 · Product</p><h2>The ShortFlix</h2></div>
+    <p>Mini-series, short dramas and short films from YouTube, every episode in order. Free, and you don't need an account to watch.</p>
   </div>
-  <p>The habits behind all of them are in one post: <a href="https://higgsfield.ai/@sandwerm/blogs/what-i-do-differently-making-ai-films-17-techniques-with-the-numbers">What I do differently making AI films: 17 techniques, with the numbers</a>.</p>
+
+  <article class="card feature reveal">
+    <div class="shot">
+      <div class="browser">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="img/shortflix-home.jpg" width="1440" height="900" alt="The ShortFlix home page: a featured series banner above a Top 10 Short Dramas row">
+      </div>
+    </div>
+    <div class="text">
+      <div>
+        <h3>A catalog that AI builds and rules keep honest</h3>
+      <ul class="chips" aria-label="Stack">
+        <li>PostgreSQL 17</li><li>Meilisearch</li><li>Cloud Run</li><li>Cloudflare Pages + R2</li><li>Hono</li><li>React</li><li>SwiftUI</li><li>Android</li>
+      </ul>
+      <div class="row" style="margin-top:28px">
+        <a class="btn btn-primary" href="https://theshortflix.com">Visit theshortflix.com<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      </div>
+      <ul class="ticks">
+        <li><strong>Plays on YouTube.</strong> Every episode runs in YouTube's own embedded player, so the site stores no video and pays nothing for video bandwidth.</li>
+        <li><strong>Big and multilingual.</strong> In December 2026 the live sitemap listed 2,745 series, 5,567 films and 1,170 creators, in English, Chinese, Spanish, Arabic and Indian languages.</li>
+        <li><strong>AI in the catalog.</strong> Qwen 3.5 4B decides whether two groups of uploads are one show and tags genres and tropes. Gemini watches three 5-second clips of each first episode to hear the language and flag AI-made series.</li>
+        <li><strong>Search by meaning.</strong> Gemini Embedding 2 vectors ranked in Meilisearch alongside the keyword matches; "More like this" uses the same vectors.</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="split">
+    <div class="card mini reveal"><b>96% <small>vs 67%</small></b><p>I measured every AI step against plain rules on labelled examples. A name rule beat the model at "which show is this?", so the rule replaced it.</p></div>
+    <div class="card mini reveal"><b>0.991 <small>vs 0.921</small></b><p>Precision of rules against the model for cast and crew credits on held-out series. The rules stayed.</p></div>
+    <div class="card mini reveal"><b>3 apps</b><p>One catalog on the web, a SwiftUI iPhone app and an Android app, built with Claude Code as my pair.</p></div>
+  </div>
 </section>
 
-<section id="tooling">
-  <h2>Film tooling</h2>
-  <p>A video model only knows the prompt in front of it. These two tools hold the rest of the film, so a person or prop doesn't drift from shot to shot. Both are small Python tools on the standard library.</p>
+<section class="block wrap" id="films">
+  <div class="head reveal">
+    <div><p class="label">02 · Films</p><h2>AI films</h2></div>
+    <p>Short films made with AI video models. Each has a making-of on Higgsfield with what went wrong, how I fixed it, and the numbers.</p>
+  </div>
 
-  <h3>The story map (a knowledge graph with a gate)</h3>
-  <p>A graph of the whole film, shot by shot: who and what is in each shot, where they sit, what they hold and what state they're in. Once a state changes, it stays changed in every later shot. A check reads the graph before every generation and refuses to go ahead if a sheet is missing from the references, the prompt names someone who isn't in the shot, or a prop goes back to a state it already left.</p>
-  <p>On Shaadi ke Laddu it held 30 people, 15 props, 2 places and 21 seats across 30 shots: 270 state records and 55 links. It caught a guest named in a shot she isn't in, and a prop still listed under its old name.</p>
+  <div class="films">
+    <article class="card film reveal">
+      <div class="poster"><img src="img/created.jpg" width="1000" height="434" loading="lazy" alt="Created poster: a carved wooden figure beside a candle"></div>
+      <div class="body">
+        <h3>Created</h3>
+        <p>A 9-minute, 55-second animated short. In 2076 a scarred war robot walks through a dead city to an old carver's room and asks who made it. 38 days, about 75 versions, 115 failed takes.</p>
+        <ul class="chips"><li>Seedance 2.5</li><li>GPT Image</li></ul>
+        <div class="links"><a href="https://higgsfield.ai/@sandwerm/projects/created">Watch<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://higgsfield.ai/@sandwerm/blogs/created-what-115-failed-takes-taught-me-about-making-a-10-minute-ai-film">Making-of<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+    <article class="card film reveal">
+      <div class="poster"><img src="img/kindling.jpg" width="1000" height="434" loading="lazy" alt="Kindling poster: a woman in a green tracksuit runs from a burning doorway holding a piggy bank"></div>
+      <div class="body">
+        <h3>Kindling</h3>
+        <p>The home-invasion fight from GTA 6, rebuilt as live action in 48 hours for Higgsfield's RUN:TIME hackathon. One bad join was fixed with a 2-second clip for 4 credits.</p>
+        <ul class="chips"><li>Happy Wan Prime</li><li>48 hours</li></ul>
+        <div class="links"><a href="https://higgsfield.ai/@sandwerm/projects/@id__63e76494-30d9-4504-ba3f-ca823cb05e55">Watch<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://higgsfield.ai/@sandwerm/blogs/kindling-a-gta-6-fight-rebuilt-as-live-action-in-48-hours">Making-of<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+    <article class="card film reveal">
+      <div class="poster"><img src="img/shaadi-ke-laddu.jpg" width="1000" height="434" loading="lazy" alt="Shaadi ke Laddu poster: a giant groom holding a thali while his bride garlands him from a stepladder"></div>
+      <div class="body">
+        <h3>Shaadi ke Laddu</h3>
+        <p>A 1975 wedding comedy, also made in 48 hours. The groom is a giant, the bride needs a stepladder, and his ex comes for the laddus. Every shot was blocked in 3D before a credit was spent.</p>
+        <ul class="chips"><li>Happy Wan Prime</li><li>Blender</li></ul>
+        <div class="links"><a href="https://higgsfield.ai/@sandwerm/projects/@id__0cc497b8-0d83-4ada-aade-850e148c35f7">Watch<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://higgsfield.ai/@sandwerm/blogs/shaadi-ke-laddu-a-1975-wedding-comedy-and-every-fix-behind-it">Making-of<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+    <article class="card film reveal">
+      <div class="poster"><img src="img/the-timeline.jpg" width="1000" height="434" loading="lazy" alt="The Timeline poster: a cartoon couple above the clouds"></div>
+      <div class="body">
+        <h3>The Timeline</h3>
+        <p>A 2-minute vertical cartoon of 16 places we've been together, April 2023 to December 2026, on a map of the US.</p>
+        <ul class="chips"><li>MAGI-2</li><li>HyperFrames</li></ul>
+        <div class="links"><a href="https://higgsfield.ai/@sandwerm/projects/the-timeline">Watch<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://higgsfield.ai/@sandwerm/blogs/how-i-turned-16-places-we-ve-been-into-a-2-minute-cartoon-with-magi-2">Making-of<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+    <article class="card film reveal">
+      <div class="poster"><img src="img/eagle-and-the-sparrows.jpg" width="1000" height="434" loading="lazy" alt="Eagle and the Sparrows poster: a bandaged eagle in front of a red sun"></div>
+      <div class="body">
+        <h3>Eagle and the Sparrows</h3>
+        <p>A 9.6-second action cartoon from three clips. Every keyframe was painted from one master frame, so the eagle stays the same bird.</p>
+        <ul class="chips"><li>Seedance 2.5</li><li>GPT Image</li></ul>
+        <div class="links"><a href="https://higgsfield.ai/@sandwerm/projects/eagle-and-the-sparrows">Watch<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://higgsfield.ai/@sandwerm/blogs/eagle-and-the-sparrows-a-10-second-action-cartoon-from-3-seedance-2-5-clips">Making-of<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+    <article class="card film reveal">
+      <div class="poster"><img src="img/dance-it-off.jpg" width="1000" height="434" loading="lazy" alt="Dance It Off poster: a big mustached man dancing in front of a blue shutter"></div>
+      <div class="body">
+        <h3>Dance It Off</h3>
+        <p>One character picture and one 22.7-second dance video, no prompt, and the whole reel redrawn around my character.</p>
+        <ul class="chips"><li>Genjutsu</li><li>Style transfer</li></ul>
+        <div class="links"><a href="https://higgsfield.ai/@sandwerm/projects/dance-it-off">Watch<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://higgsfield.ai/@sandwerm/blogs/dance-it-off-ai-style-transfer-with-genjutsu">Making-of<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+  </div>
 
-  <h3>The Edit Room</h3>
-  <p>One local page for every film. Scenes, shots, cast and keyframes, the graph and the render go in that order, and each stage stays locked until everything before it is approved. An approval stores a content hash, so any later change reopens the item and locks the stages after it. The render button shows the total price, and a click is my go for exactly that price. Buttons on the page send requests to Claude Code, which does the work and replies on the page.</p>
+  <a class="card post reveal" href="https://higgsfield.ai/@sandwerm/blogs/what-i-do-differently-making-ai-films-17-techniques-with-the-numbers">
+    <div><p class="label" style="margin-bottom:8px">The method</p><h3>What I do differently making AI films: 17 techniques, with the numbers</h3></div>
+    <span class="textlink">Read the post<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+  </a>
 </section>
 
-<section id="gpu">
-  <h2>GPU pipeline and open-source tools</h2>
-
-  <h3>MiniMax H3 on RunPod (our own pipeline)</h3>
-  <ul>
-    <li>MiniMax H3 is an open model that makes picture and sound in one render. I run it in ComfyUI on a rented RTX 5090 at the $0.69/hour community rate.</li>
-    <li>A 10-second vertical clip at 704×1280 takes about 11 minutes and costs about $0.13. Long scenes chain clip to clip by pinning frames from the clip before.</li>
-    <li>Sage attention cut render time by 35%. Past about 99,864 tokens its 32-bit offsets overflow and silently corrupt the picture; patched to 64-bit offsets, 15-second renders with 4 reference pictures run.</li>
-  </ul>
-
-  <h3>Open-source tools I use</h3>
-  <p>These are other people's projects. I credit them here because my workflow runs on them.</p>
-  <dl>
-    <dt><a href="https://github.com/Leonxlnx/earshot">earshot</a></dt>
-    <dd>Lets Claude Code listen. Before a cut goes out, the whole film gets an earshot timeline pass to catch gaps, level cliffs and dead beds.</dd>
-    <dt><a href="https://github.com/neuregex/freefield">freefield</a></dt>
-    <dd>Higgsfield's apps rebuilt as ComfyUI workflows on open weights. I used its AI Influencer prompt template to design a character, and added first-frame and fix-keyframe inputs to its mixed-media app in my copy.</dd>
-    <dt><a href="https://github.com/FlashML-org/FreeVideo">FreeVideo</a></dt>
-    <dd>A faster, distilled H3 engine. I read it against our pipeline: a continued clip takes at most 3 pictures, where our chained scenes use 5 or 6, so it stays a test option.</dd>
-    <dt>Local voice tools</dt>
-    <dd>Whisper word timings to check spoken lines, Chatterbox voice conversion with Demucs stems to re-voice a narration on my Mac for free, and <a href="https://github.com/debpalash/VoiceStudio">VoiceStudio</a>, a local ElevenLabs alternative, for character voices.</dd>
-  </dl>
+<section class="block wrap" id="tools">
+  <div class="head reveal">
+    <div><p class="label">03 · Tools I built</p><h2>Film tooling</h2></div>
+    <p>A video model only knows the prompt in front of it. These two small Python tools hold the rest of the film, so nobody drifts between shots.</p>
+  </div>
+  <div class="two">
+    <article class="card tool reveal">
+      <h3>The story map</h3>
+      <p>A knowledge graph of the whole film, shot by shot: who and what is in each shot, where they sit, what they hold and what state they're in. Once a state changes, it stays changed.</p>
+      <div class="nums" aria-label="Shaadi ke Laddu's story map">
+        <div><b>30</b><span>people</span></div><div><b>15</b><span>props</span></div><div><b>21</b><span>seats</span></div>
+        <div><b>30</b><span>shots</span></div><div><b>270</b><span>state records</span></div><div><b>55</b><span>links</span></div>
+      </div>
+      <div class="term" role="note" aria-label="What the gate refuses">
+        <div>$ check before every generation</div>
+        <div><span class="no">refuse</span> a sheet is missing from the references</div>
+        <div><span class="no">refuse</span> the prompt names someone not in the shot</div>
+        <div><span class="no">refuse</span> a prop goes back to a state it left</div>
+      </div>
+    </article>
+    <article class="card tool reveal">
+      <h3>The Edit Room</h3>
+      <p>One local page for every film. Each stage stays locked until everything before it is approved, and a change after approval locks the stages after it again.</p>
+      <ol class="steps">
+        <li><span>Scenes, in full</span><svg aria-hidden="true"><use href="#lock"/></svg></li>
+        <li><span>Shots, with all nine camera fields</span><svg aria-hidden="true"><use href="#lock"/></svg></li>
+        <li><span>Cast sheets and keyframes</span><svg aria-hidden="true"><use href="#lock"/></svg></li>
+        <li><span>Graph check at 0 problems</span><svg aria-hidden="true"><use href="#lock"/></svg></li>
+        <li><span>Render, at the price shown</span><svg aria-hidden="true"><use href="#lock"/></svg></li>
+      </ol>
+      <p class="muted" style="margin:0">Buttons on the page send requests to Claude Code, which does the work and replies on the page.</p>
+    </article>
+  </div>
 </section>
 
-<section id="experience">
-  <h2>Experience</h2>
-
-  <div class="role">
-    <h3>Software Development Engineer II, Amazon</h3>
-    <p class="meta">July 2023 to present</p>
-    <p>I own and operate the Amazon Attribution and Brand Referral Bonus platform as part of the core tech team for offsite brand traffic: its experience, measurement and optimization. It spans 13 applications, 5 public APIs, 9 services and 77 code pipelines, and supports 33.2k advertisers and 190k merchants, contributing $2.4B in GMS.</p>
-    <ul>
-      <li>Led a 7-engineer, cross-org effort to design and deliver a batch ETL pipeline joining 8 data sources for seller homepage card recommendations. It solved the new-product cold start and launched 68.9% faster than forecast (9 weeks against 29), with a 25.1% drop in advertiser time-to-first-click. Recognized with a Q1'25 Day 1 Award.</li>
-      <li>Found that 76% of merchants had an incomplete tax status. I designed the fix and mentored an intern to deliver it full stack: new API endpoints, asynchronous workflow orchestration and daily ETL pipelines for bonus calculation. It unlocked $22M in pending bonuses and enforced tax compliance for new enrollments.</li>
-      <li>Owned end-to-end privacy compliance for an SVP-level goal: audited 46 data stores and built a federated, automated deletion system that has processed 35M requests year to date at 6.5 TPS with zero SLA violations, for GDPR and CCPA.</li>
-      <li>Designed a multi-stage product ranking algorithm and data pipeline for a personalized discount widget on the Add to Cart page, serving 218M customers, processing 494M records and driving $33.1M in annualized OPS.</li>
-      <li>Designed an omnichannel brand campaign system with asynchronous workflow orchestration that let 2M sellers reach 230M users across channels and drove $50M in brand-exclusive promotions within 6 months.</li>
-      <li>Brought LLMs into the team's operations: a program-unenrollment agent on Claude 4.5 and MCP tools that resolves tickets end to end; DynamoDB caching for LLM-powered UI testing (48% lower cost, 37% faster runs); RAG agents over 7 years of historical data (13 users, 576+ queries); and an on-call SOP chatbot on Claude 2.1 and AWS Bedrock that won Best Show in a hackathon.</li>
-    </ul>
-    <p>I also worked on Amazon Vine. I was the SME of its invitation pipelines and data pipelines, and of the voice-side violation and enforcement policies.</p>
-    <p>Day to day I work with asynchronous and synchronous services. I'm hands-on with Elasticsearch/OpenSearch, relational databases and DynamoDB; backfilling and data export/import; CRUD APIs over RPC and REST; and a micro-frontend framework and the frontend.</p>
+<section class="block wrap" id="gpu">
+  <div class="head reveal">
+    <div><p class="label">04 · GPUs and open source</p><h2>My own H3 pipeline</h2></div>
+    <p>MiniMax H3 is an open model that makes picture and sound in one render. I run it in ComfyUI on rented RTX 5090s on RunPod.</p>
   </div>
-
-  <div class="role">
-    <h3>SDE Intern, Amazon</h3>
-    <p class="meta">May 2022 to August 2022</p>
-    <p>Built and launched brand logo auto-fill, full stack, for Manage Your Customer Engagement, saving brands 640 hours a year.</p>
+  <div class="card gpu reveal">
+    <div class="tiles">
+      <div><b>$0.69/h</b><span>RTX 5090 at the RunPod community rate</span></div>
+      <div><b>$0.13</b><span>for a 10-second 704×1280 clip, about 11 minutes</span></div>
+      <div><b>−35%</b><span>render time with sage attention</span></div>
+      <div><b>99,864</b><span>tokens, where sage's 32-bit offsets overflow. Patched to 64-bit, 15-second renders run.</span></div>
+    </div>
+    <p class="muted" style="margin:16px 0 0">Long scenes chain clip to clip by pinning frames from the clip before.</p>
   </div>
-
-  <div class="role">
-    <h3>Machine Learning Engineer, Infineon Technologies</h3>
-    <p class="meta">July 2019 to July 2021</p>
-    <ul>
-      <li>Led a cross-functional team building a semantic search web app for market trend analysis and prediction, with REST APIs for summarization and sentiment analysis on transformers (Flask and FastAPI) and ETL pipelines for weekly data ingestion.</li>
-      <li>Raised multi-label document classification accuracy from 65% to 95% with neural networks and grid search, and used transfer learning (Keras, InceptionV3) for wafer defect classification, saving €150K a year.</li>
-    </ul>
+  <div class="oss">
+    <div class="card reveal"><h3><a href="https://github.com/Leonxlnx/earshot">earshot<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></h3><p class="by">Leonxlnx/earshot</p><p>Lets Claude Code listen. Before a cut goes out, the whole film gets an earshot timeline pass for gaps, level cliffs and dead beds.</p></div>
+    <div class="card reveal"><h3><a href="https://github.com/neuregex/freefield">freefield<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></h3><p class="by">neuregex/freefield</p><p>Higgsfield's apps as ComfyUI workflows on open weights. I used its AI Influencer template to design a character and added first-frame and fix-keyframe inputs to its mixed-media app in my copy.</p></div>
+    <div class="card reveal"><h3><a href="https://github.com/FlashML-org/FreeVideo">FreeVideo<svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></h3><p class="by">FlashML-org/FreeVideo</p><p>A faster, distilled H3 engine. Its continued clips take at most 3 pictures where our chained scenes use 5 or 6, so it stays a test option.</p></div>
+    <div class="card reveal"><h3>Local voice tools</h3><p class="by">Whisper · Chatterbox · Demucs · <a href="https://github.com/debpalash/VoiceStudio">VoiceStudio</a></p><p>Whisper word timings to check spoken lines, and Chatterbox voice conversion on Demucs stems to re-voice a narration on my Mac for free.</p></div>
   </div>
-
-  <div class="role">
-    <h3>ML Intern, Infineon Technologies</h3>
-    <p class="meta">January 2019 to June 2019</p>
-    <p>Built a smart-recruitment system on BERT that cut duplicate candidate screening queries by 40% through better similarity modeling.</p>
-  </div>
-
-  <div class="role">
-    <h3>Education</h3>
-    <p>M.S. in Computer Science, Arizona State University, August 2021 to December 2022. GPA 3.8/4.0.</p>
-  </div>
-
-  <h3>Skills</h3>
-  <p>
-    <span class="tag">Java</span><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">C++</span><span class="tag">Scala</span><span class="tag">Kotlin</span><span class="tag">Ruby</span><span class="tag">SQL</span><span class="tag">NoSQL</span>
-  </p>
-  <p class="muted"><strong>AWS:</strong> EC2, ECS, Lambda, S3, DynamoDB, SQS, SNS, Kinesis, EMR, OpenSearch, VPC, ALB/NLB, API Gateway, CloudWatch, CloudFormation, CDK, IAM, Route 53, Step Functions, EventBridge.<br>
-  <strong>Frameworks:</strong> Spring Boot, Dagger, Guice, Flask, FastAPI, React, Redux, D3.js, Docker, Kubernetes, OpenShift.<br>
-  <strong>AI and ML:</strong> LlamaIndex, MCP, Transformers, Diffusers, Bedrock, ComfyUI.<br>
-  <strong>Build and process:</strong> Gradle, Maven, Ant, CI/CD, Agile.</p>
+  <p class="muted" style="margin-top:16px;font-size:0.92rem">The four above are other people's open-source projects. My workflow runs on them.</p>
 </section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <p><a href="https://www.linkedin.com/in/sanwer98">LinkedIn</a> · <a href="https://higgsfield.ai/@sandwerm">Higgsfield</a></p>
+<section class="block wrap" id="experience">
+  <div class="head reveal">
+    <div><p class="label">05 · Experience</p><h2>Where I've worked</h2></div>
+    <p>Machine learning at Infineon, then backend and data engineering at Amazon since 2023.</p>
+  </div>
+
+  <div class="job reveal">
+    <div class="when"><b>Amazon</b>Jul 2023 – present</div>
+    <div>
+      <h3>Software Development Engineer II</h3>
+      <p>I own and operate the Amazon Attribution and Brand Referral Bonus platform on the core tech team for offsite brand traffic: 13 applications, 5 public APIs, 9 services and 77 code pipelines supporting 33.2k advertisers and 190k merchants.</p>
+      <ul class="wins">
+        <li><strong>68.9% faster launch</strong>Led 7 engineers across orgs on a batch ETL pipeline joining 8 data sources for seller homepage recommendations. It solved the new-product cold start in 9 weeks against a 29-week forecast and cut advertiser time-to-first-click by 25.1%. Q1'25 Day 1 Award.</li>
+        <li><strong>$22M unlocked</strong>Found that 76% of merchants had an incomplete tax status, designed the fix and mentored an intern to ship it: new APIs, asynchronous workflows and daily ETL for bonus calculation.</li>
+        <li><strong>35M deletions, 0 SLA misses</strong>Owned privacy compliance for an SVP-level goal: audited 46 data stores and built a federated, automated deletion system running at 6.5 TPS for GDPR and CCPA.</li>
+        <li><strong>218M customers</strong>Designed a multi-stage ranking algorithm and pipeline for a personalized discount widget on Add to Cart, processing 494M records and driving $33.1M in annualized OPS.</li>
+        <li><strong>$50M in 6 months</strong>Designed an omnichannel brand campaign system that let 2M sellers reach 230M users in brand-exclusive promotions.</li>
+        <li><strong>LLMs in operations</strong>A ticket-resolving unenrollment agent on Claude 4.5 and MCP; DynamoDB caching for LLM UI tests (48% cheaper, 37% faster); RAG agents over 7 years of history; and an on-call SOP chatbot on Claude 2.1 and Bedrock that won Best Show at a hackathon.</li>
+      </ul>
+      <div class="callout">
+        <p>I also worked on Amazon Vine. I was the SME of its invitation pipelines and data pipelines, and of the voice-side violation and enforcement policies.</p>
+      </div>
+      <ul class="chips" aria-label="What I work with">
+        <li>Async + sync services</li><li>Elasticsearch / OpenSearch</li><li>Relational DBs</li><li>DynamoDB</li><li>Backfills</li><li>Data export / import</li><li>CRUD APIs over RPC + REST</li><li>Micro-frontends</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job reveal">
+    <div class="when"><b>Amazon</b>May – Aug 2022</div>
+    <div><h3>SDE Intern</h3><p>Built and launched brand logo auto-fill, full stack, for Manage Your Customer Engagement, saving brands 640 hours a year.</p></div>
+  </div>
+
+  <div class="job reveal">
+    <div class="when"><b>Infineon</b>Jul 2019 – Jul 2021</div>
+    <div><h3>Machine Learning Engineer</h3>
+      <p>Led a cross-functional team on a semantic search app for market trends, with transformer APIs for summarization and sentiment (Flask, FastAPI) and weekly ETL. Raised multi-label document classification from 65% to 95%, and used transfer learning (Keras, InceptionV3) on wafer defects for €150K a year in savings.</p></div>
+  </div>
+
+  <div class="job reveal">
+    <div class="when"><b>Infineon</b>Jan – Jun 2019</div>
+    <div><h3>ML Intern</h3><p>Built a smart-recruitment system on BERT that cut duplicate candidate screening queries by 40%.</p></div>
+  </div>
+
+  <div class="job reveal">
+    <div class="when"><b>Arizona State</b>Aug 2021 – Dec 2022</div>
+    <div><h3>M.S. in Computer Science</h3><p>GPA 3.8/4.0.</p></div>
+  </div>
+
+  <div class="skills">
+    <div class="card reveal"><h3>Languages</h3><ul class="chips"><li>Java</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C++</li><li>Scala</li><li>Kotlin</li><li>Ruby</li><li>SQL</li></ul></div>
+    <div class="card reveal"><h3>AI and ML</h3><ul class="chips"><li>Bedrock</li><li>MCP</li><li>LlamaIndex</li><li>Transformers</li><li>Diffusers</li><li>ComfyUI</li></ul></div>
+    <div class="card reveal"><h3>AWS</h3><ul class="chips"><li>Lambda</li><li>ECS</li><li>EC2</li><li>S3</li><li>DynamoDB</li><li>SQS</li><li>SNS</li><li>Kinesis</li><li>EMR</li><li>OpenSearch</li><li>Step Functions</li><li>EventBridge</li><li>API Gateway</li><li>CDK</li></ul></div>
+    <div class="card reveal"><h3>Frameworks</h3><ul class="chips"><li>Spring Boot</li><li>Dagger</li><li>Guice</li><li>Flask</li><li>FastAPI</li><li>React</li><li>Redux</li><li>D3.js</li><li>Docker</li><li>Kubernetes</li></ul></div>
+  </div>
+</section>
+
+<section class="wrap" id="contact">
+  <div class="card contact reveal">
+    <p class="label">06 · Contact</p>
+    <h2>Let's talk.</h2>
+    <p class="lede" style="margin-bottom:28px">The quickest way to reach me is LinkedIn. My films and their making-ofs are on Higgsfield.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/sanwer98">LinkedIn<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="btn btn-ghost" href="https://higgsfield.ai/@sandwerm">Higgsfield @sandwerm<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
 </section>
 
 </main>
 
-<footer>
-  <p>© 2026 Saad Anwer</p>
-</footer>
+<footer class="wrap">© 2026 Saad Anwer</footer>
 
+<script>
+  // ponytail: one observer for the fade-in; without JS the .js class is never set, so nothing is hidden.
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) els.forEach(e => e.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
+    els.forEach(e => io.observe(e));
+  }
+</script>
 </body>
 </html>
