@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saad Anwer: software engineer, AI builder, AI filmmaker</title>
+<meta name="description" content="Saad Anwer is a software engineer at Amazon who builds AI products and makes AI films: The ShortFlix, films on Higgsfield, and the tooling behind them.">
+<style>
+  :root {
+    --bg: #FAF6F1; --ink: #2A2420; --muted: #6B5F57; --line: #E6DBCF;
+    --accent: #894E3E; --tint: #F3EAE1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main, header, footer { max-width: 780px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.25; }
+  h1 { font-size: 2.4rem; margin: 64px 0 8px; }
+  h2 { font-size: 1.55rem; margin: 64px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.15rem; margin: 30px 0 4px; }
+  p { margin: 10px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  ul { padding-left: 20px; margin: 10px 0; }
+  li { margin: 6px 0; }
+  .lede { font-size: 1.12rem; }
+  .muted, .meta { color: var(--muted); }
+  .meta { font-size: 0.93rem; margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 22px 0 0; font-size: 0.95rem; }
+  .intro-sub { color: var(--muted); margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 18px 0; }
+  .card { background: var(--tint); border-radius: 10px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 6px; }
+  .card p { margin: 6px 0; font-size: 0.95rem; }
+  .card .links { font-size: 0.92rem; margin-top: 10px; }
+  .role { margin-top: 30px; }
+  .role h3 { margin: 0; }
+  .tag { display: inline-block; background: var(--tint); border-radius: 6px; padding: 1px 8px; font-size: 0.88rem; margin: 2px 4px 2px 0; }
+  dl { margin: 10px 0; }
+  dt { font-weight: 600; margin-top: 10px; }
+  dd { margin: 2px 0 0; color: var(--muted); }
+  footer { padding-top: 40px; padding-bottom: 60px; color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 520px) { h1 { font-size: 2rem; margin-top: 40px; } body { font-size: 16px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Saad Anwer</h1>
+  <p class="intro-sub">Software engineer at Amazon. I build AI products and make AI films.</p>
+  <p class="lede">I've been at Amazon since 2023, after two years as a machine learning engineer at Infineon and a master's in computer science at Arizona State. On my own time I build <a href="https://theshortflix.com">The ShortFlix</a>, a free home for mini-series and short films, and I make short films with AI video models, along with the tools that keep them consistent.</p>
+  <nav aria-label="Sections">
+    <a href="#shortflix">The ShortFlix</a>
+    <a href="#films">AI films</a>
+    <a href="#tooling">Film tooling</a>
+    <a href="#gpu">GPU pipeline</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="shortflix">
+  <h2>The ShortFlix</h2>
+  <p class="meta"><a href="https://theshortflix.com">theshortflix.com</a> · web, iPhone and Android · built since October 2026</p>
+  <p>The ShortFlix finds the mini-series, short dramas and short films that creators post on YouTube and puts every episode in order. It's free, and you don't need an account to watch. Every video plays in YouTube's own embedded player, so the site stores no video and pays nothing for video bandwidth.</p>
+  <ul>
+    <li><strong>Size:</strong> in December 2026 the live sitemap listed 2,745 series pages, 5,567 film pages and 1,170 creator pages, across English, Chinese, Spanish, Arabic and Indian languages.</li>
+    <li><strong>How it's built:</strong> ingestion jobs read the YouTube Data API into PostgreSQL 17 and Meilisearch on a Google Cloud machine. A TypeScript API on Cloud Run serves them, and a Hono backend on Cloudflare Pages draws real HTML pages for search engines and feeds a React web app, a SwiftUI iPhone app and an Android app.</li>
+    <li><strong>Search:</strong> keyword and meaning together. Gemini Embedding 2 vectors are ranked by Meilisearch alongside the keyword matches, and "More like this" uses the same vectors.</li>
+    <li><strong>AI in the catalog:</strong> Qwen 3.5 4B decides whether two groups of uploads are the same show and tags genres and tropes, with a yes/no check on every trope. Gemini watches three 5-second clips of each first episode to hear the language and flag AI-made series. DeepSeek V4 Flash reads captions and translates synopses into English.</li>
+    <li><strong>Model or rule:</strong> I measured every AI step against plain rules and small classifiers on labelled examples, and kept whichever won. A name rule beat the model at "which show is this?" (96% against 67%), so the rule replaced it. For cast and crew credits, rules reached 0.991 precision on held-out series against the model's 0.921.</li>
+    <li>About 530 merged pull requests since October 2026, written with Claude Code as my pair.</li>
+  </ul>
+</section>
+
+<section id="films">
+  <h2>AI films</h2>
+  <p class="meta">Projects and making-of posts on <a href="https://higgsfield.ai/@sandwerm">Higgsfield, @sandwerm</a></p>
+  <p>I make short films with AI video models, and for each one I write up what went wrong and how I fixed it, with the numbers.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Created</h3>
+      <p>A 9-minute, 55-second animated short. In 2076 a scarred war robot walks through a dead city to an old carver's room and asks who made it.</p>
+      <p>38 days, about 75 versions and 490 written reviews of what the models made: 375 passes, 115 fails.</p>
+      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/created">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/created-what-115-failed-takes-taught-me-about-making-a-10-minute-ai-film">Making-of</a></p>
+    </article>
+    <article class="card">
+      <h3>Kindling</h3>
+      <p>The home-invasion fight from GTA 6, rebuilt as live action in 48 hours for Higgsfield's RUN:TIME hackathon.</p>
+      <p>Almost every fix repaired the footage I had instead of generating it again. One bad join was fixed with a 2-second clip for 4 credits.</p>
+      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/@id__63e76494-30d9-4504-ba3f-ca823cb05e55">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/kindling-a-gta-6-fight-rebuilt-as-live-action-in-48-hours">Making-of</a></p>
+    </article>
+    <article class="card">
+      <h3>Shaadi ke Laddu</h3>
+      <p>A 1975 wedding comedy, also made in 48 hours for RUN:TIME. The groom is a giant, the bride needs a stepladder, and his ex comes for the laddus.</p>
+      <p>Every shot was blocked in 3D, with measurements, before a credit was spent.</p>
+      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/@id__0cc497b8-0d83-4ada-aade-850e148c35f7">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/shaadi-ke-laddu-a-1975-wedding-comedy-and-every-fix-behind-it">Making-of</a></p>
+    </article>
+    <article class="card">
+      <h3>The Timeline</h3>
+      <p>A 2-minute vertical cartoon: 16 places we've been together, April 2023 to December 2026, on a map of the US.</p>
+      <p>Animated with MAGI-2 in Frames mode from GPT Image keyframes; map and edit in code with HyperFrames.</p>
+      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/the-timeline">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/how-i-turned-16-places-we-ve-been-into-a-2-minute-cartoon-with-magi-2">Making-of</a></p>
+    </article>
+    <article class="card">
+      <h3>Eagle and the Sparrows</h3>
+      <p>A 9.6-second action cartoon from three Seedance 2.5 clips. Every keyframe was painted from one master frame, so the eagle stays the same bird.</p>
+      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/eagle-and-the-sparrows">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/eagle-and-the-sparrows-a-10-second-action-cartoon-from-3-seedance-2-5-clips">Making-of</a></p>
+    </article>
+    <article class="card">
+      <h3>Dance It Off</h3>
+      <p>Style transfer with Higgsfield Genjutsu: one character picture and one 22.7-second dance video, no prompt, and the whole reel redrawn around my character.</p>
+      <p class="links"><a href="https://higgsfield.ai/@sandwerm/projects/dance-it-off">Watch</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/dance-it-off-ai-style-transfer-with-genjutsu">Making-of</a></p>
+    </article>
+  </div>
+  <p>The habits behind all of them are in one post: <a href="https://higgsfield.ai/@sandwerm/blogs/what-i-do-differently-making-ai-films-17-techniques-with-the-numbers">What I do differently making AI films: 17 techniques, with the numbers</a>.</p>
+</section>
+
+<section id="tooling">
+  <h2>Film tooling</h2>
+  <p>A video model only knows the prompt in front of it. These two tools hold the rest of the film, so a person or prop doesn't drift from shot to shot. Both are small Python tools on the standard library.</p>
+
+  <h3>The story map (a knowledge graph with a gate)</h3>
+  <p>A graph of the whole film, shot by shot: who and what is in each shot, where they sit, what they hold and what state they're in. Once a state changes, it stays changed in every later shot. A check reads the graph before every generation and refuses to go ahead if a sheet is missing from the references, the prompt names someone who isn't in the shot, or a prop goes back to a state it already left.</p>
+  <p>On Shaadi ke Laddu it held 30 people, 15 props, 2 places and 21 seats across 30 shots: 270 state records and 55 links. It caught a guest named in a shot she isn't in, and a prop still listed under its old name.</p>
+
+  <h3>The Edit Room</h3>
+  <p>One local page for every film. Scenes, shots, cast and keyframes, the graph and the render go in that order, and each stage stays locked until everything before it is approved. An approval stores a content hash, so any later change reopens the item and locks the stages after it. The render button shows the total price, and a click is my go for exactly that price. Buttons on the page send requests to Claude Code, which does the work and replies on the page.</p>
+</section>
+
+<section id="gpu">
+  <h2>GPU pipeline and open-source tools</h2>
+
+  <h3>MiniMax H3 on RunPod (our own pipeline)</h3>
+  <ul>
+    <li>MiniMax H3 is an open model that makes picture and sound in one render. I run it in ComfyUI on a rented RTX 5090 at the $0.69/hour community rate.</li>
+    <li>A 10-second vertical clip at 704×1280 takes about 11 minutes and costs about $0.13. Long scenes chain clip to clip by pinning frames from the clip before.</li>
+    <li>Sage attention cut render time by 35%. Past about 99,864 tokens its 32-bit offsets overflow and silently corrupt the picture; patched to 64-bit offsets, 15-second renders with 4 reference pictures run.</li>
+  </ul>
+
+  <h3>Open-source tools I use</h3>
+  <p>These are other people's projects. I credit them here because my workflow runs on them.</p>
+  <dl>
+    <dt><a href="https://github.com/Leonxlnx/earshot">earshot</a></dt>
+    <dd>Lets Claude Code listen. Before a cut goes out, the whole film gets an earshot timeline pass to catch gaps, level cliffs and dead beds.</dd>
+    <dt><a href="https://github.com/neuregex/freefield">freefield</a></dt>
+    <dd>Higgsfield's apps rebuilt as ComfyUI workflows on open weights. I used its AI Influencer prompt template to design a character, and added first-frame and fix-keyframe inputs to its mixed-media app in my copy.</dd>
+    <dt><a href="https://github.com/FlashML-org/FreeVideo">FreeVideo</a></dt>
+    <dd>A faster, distilled H3 engine. I read it against our pipeline: a continued clip takes at most 3 pictures, where our chained scenes use 5 or 6, so it stays a test option.</dd>
+    <dt>Local voice tools</dt>
+    <dd>Whisper word timings to check spoken lines, Chatterbox voice conversion with Demucs stems to re-voice a narration on my Mac for free, and <a href="https://github.com/debpalash/VoiceStudio">VoiceStudio</a>, a local ElevenLabs alternative, for character voices.</dd>
+  </dl>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+
+  <div class="role">
+    <h3>Software Development Engineer II, Amazon</h3>
+    <p class="meta">July 2023 to present</p>
+    <p>I own and operate the Amazon Attribution and Brand Referral Bonus platform as part of the core tech team for offsite brand traffic: its experience, measurement and optimization. It spans 13 applications, 5 public APIs, 9 services and 77 code pipelines, and supports 33.2k advertisers and 190k merchants, contributing $2.4B in GMS.</p>
+    <ul>
+      <li>Led a 7-engineer, cross-org effort to design and deliver a batch ETL pipeline joining 8 data sources for seller homepage card recommendations. It solved the new-product cold start and launched 68.9% faster than forecast (9 weeks against 29), with a 25.1% drop in advertiser time-to-first-click. Recognized with a Q1'25 Day 1 Award.</li>
+      <li>Found that 76% of merchants had an incomplete tax status. I designed the fix and mentored an intern to deliver it full stack: new API endpoints, asynchronous workflow orchestration and daily ETL pipelines for bonus calculation. It unlocked $22M in pending bonuses and enforced tax compliance for new enrollments.</li>
+      <li>Owned end-to-end privacy compliance for an SVP-level goal: audited 46 data stores and built a federated, automated deletion system that has processed 35M requests year to date at 6.5 TPS with zero SLA violations, for GDPR and CCPA.</li>
+      <li>Designed a multi-stage product ranking algorithm and data pipeline for a personalized discount widget on the Add to Cart page, serving 218M customers, processing 494M records and driving $33.1M in annualized OPS.</li>
+      <li>Designed an omnichannel brand campaign system with asynchronous workflow orchestration that let 2M sellers reach 230M users across channels and drove $50M in brand-exclusive promotions within 6 months.</li>
+      <li>Brought LLMs into the team's operations: a program-unenrollment agent on Claude 4.5 and MCP tools that resolves tickets end to end; DynamoDB caching for LLM-powered UI testing (48% lower cost, 37% faster runs); RAG agents over 7 years of historical data (13 users, 576+ queries); and an on-call SOP chatbot on Claude 2.1 and AWS Bedrock that won Best Show in a hackathon.</li>
+    </ul>
+    <p>I also worked on Amazon Vine. I was the SME of its invitation pipelines and data pipelines, and of the voice-side violation and enforcement policies.</p>
+    <p>Day to day I work with asynchronous and synchronous services. I'm hands-on with Elasticsearch/OpenSearch, relational databases and DynamoDB; backfilling and data export/import; CRUD APIs over RPC and REST; and a micro-frontend framework and the frontend.</p>
+  </div>
+
+  <div class="role">
+    <h3>SDE Intern, Amazon</h3>
+    <p class="meta">May 2022 to August 2022</p>
+    <p>Built and launched brand logo auto-fill, full stack, for Manage Your Customer Engagement, saving brands 640 hours a year.</p>
+  </div>
+
+  <div class="role">
+    <h3>Machine Learning Engineer, Infineon Technologies</h3>
+    <p class="meta">July 2019 to July 2021</p>
+    <ul>
+      <li>Led a cross-functional team building a semantic search web app for market trend analysis and prediction, with REST APIs for summarization and sentiment analysis on transformers (Flask and FastAPI) and ETL pipelines for weekly data ingestion.</li>
+      <li>Raised multi-label document classification accuracy from 65% to 95% with neural networks and grid search, and used transfer learning (Keras, InceptionV3) for wafer defect classification, saving €150K a year.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <h3>ML Intern, Infineon Technologies</h3>
+    <p class="meta">January 2019 to June 2019</p>
+    <p>Built a smart-recruitment system on BERT that cut duplicate candidate screening queries by 40% through better similarity modeling.</p>
+  </div>
+
+  <div class="role">
+    <h3>Education</h3>
+    <p>M.S. in Computer Science, Arizona State University, August 2021 to December 2022. GPA 3.8/4.0.</p>
+  </div>
+
+  <h3>Skills</h3>
+  <p>
+    <span class="tag">Java</span><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">C++</span><span class="tag">Scala</span><span class="tag">Kotlin</span><span class="tag">Ruby</span><span class="tag">SQL</span><span class="tag">NoSQL</span>
+  </p>
+  <p class="muted"><strong>AWS:</strong> EC2, ECS, Lambda, S3, DynamoDB, SQS, SNS, Kinesis, EMR, OpenSearch, VPC, ALB/NLB, API Gateway, CloudWatch, CloudFormation, CDK, IAM, Route 53, Step Functions, EventBridge.<br>
+  <strong>Frameworks:</strong> Spring Boot, Dagger, Guice, Flask, FastAPI, React, Redux, D3.js, Docker, Kubernetes, OpenShift.<br>
+  <strong>AI and ML:</strong> LlamaIndex, MCP, Transformers, Diffusers, Bedrock, ComfyUI.<br>
+  <strong>Build and process:</strong> Gradle, Maven, Ant, CI/CD, Agile.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p><a href="https://www.linkedin.com/in/sanwer98">LinkedIn</a> · <a href="https://higgsfield.ai/@sandwerm">Higgsfield</a></p>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Saad Anwer</p>
+</footer>
+
+</body>
+</html>
