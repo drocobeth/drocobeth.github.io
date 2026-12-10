@@ -1,0 +1,136 @@
+// Portfolio demo backend: lets visitors of the Edit Room and story-map demos ask Claude about Shaadi ke Laddu.
+// The key lives only in this Worker's secrets. The film data is bundled here, so visitors send just a short note.
+// Spend cap: the API key belongs to a Claude Console workspace with a $200 monthly limit; past it, calls fail and we answer 503.
+import Anthropic from "@anthropic-ai/sdk";
+import film from "./shaadi.json";
+
+interface Env {
+  ANTHROPIC_API_KEY: string;
+  LIMITS: KVNamespace;
+  ALLOWED_ORIGINS: string;
+}
+
+type Film = {
+  geography: string;
+  scenes: Record<string, string>;
+  shots: Record<string, Record<string, unknown>>;
+  cast: Record<string, { kind: string; description: string }>;
+};
+const F = film as unknown as Film;
+
+const MODEL = "claude-haiku-5-5"; // owner's pick for the public demo
+const MAX_NOTE = 600;
+const MAX_PROMPT = 3000;
+const HOUR = 3600;
+
+const SYSTEM = `You are the assistant inside the Edit Room, a film tool, answering a visitor on a public, read-only demo.
+The film is Shaadi ke Laddu, a 1975 Indian wedding comedy made with AI video models. Use only the film data you are given;
+if the visitor asks for something outside it, say so briefly. Write plain text, no markdown headings, under 250 words.
+You cannot change any files here: describe what you would change.`;
+
+function shotText(id: string): string {
+  return `SHOT ${id}\n${JSON.stringify(F.shots[id], null, 1)}`;
+}
+
+// Builds the request for one visitor action, or returns an error message.
+function task(path: string, b: Record<string, unknown>): string | { error: string } {
+  const note = typeof b.note === "string" ? b.note.trim().slice(0, MAX_NOTE) : "";
+  const target = typeof b.target === "string" ? b.target : "";
+  if (path === "/edit-room") {
+    const ask = note ? `The visitor's note: ${note}` : "The visitor left no note: suggest the single most useful improvement.";
+    if (b.kind === "rewrite_scene") {
+      if (!(target in F.scenes)) return { error: "Unknown scene." };
+      return `${ask}\n\nRewrite this section of the film's scene file following the note, keeping every fact, name and position consistent with the geography.\n\nGEOGRAPHY\n${F.geography}\n\nSECTION: ${target}\n${F.scenes[target]}`;
+    }
+    if (b.kind === "rewrite_shot") {
+      if (!(target in F.shots)) return { error: "Unknown shot." };
+      return `${ask}\n\nSay how you would change this shot. If any camera fields are listed under missing_camera, propose each one (shot size, angle, camera position, height, what it points at, lens in mm, movement, framing, focus) so it fits the geography and the shot's states.\n\nGEOGRAPHY\n${F.geography}\n\n${shotText(target)}`;
+    }
+    if (b.kind === "fix_graph") {
+      const index = Object.entries(F.shots)
+        .map(([id, s]) => `${id}: ${s.title ?? ""} | people: ${JSON.stringify(s.characters ?? [])} | props: ${JSON.stringify(s.props ?? [])}`)
+        .join("\n");
+      return `${ask}\n\nThe film's knowledge graph tracks who and what is in every shot, their states and relations. Using the shot index below, say which nodes, states or relations you would add or change, and why.\n\nSHOT INDEX\n${index}`;
+    }
+    return { error: "This button doesn't call Claude in the demo." };
+  }
+  if (path === "/check-prompt") {
+    const prompt = typeof b.prompt === "string" ? b.prompt.trim().slice(0, MAX_PROMPT) : "";
+    if (!(target in F.shots)) return { error: "Pick a shot." };
+    if (prompt.length < 20) return { error: "Paste a prompt of at least a sentence." };
+    return `Check this video prompt for shot ${target} against the shot's data, the way the film's gate does. List each problem on its own line, tagged:
+LEAK (a person or prop named that is not in this shot), MISSING (a person in the shot the prompt never names),
+STATE (a state written differently from the shot's states, or a must_not wording used), CARRY (who holds or wears what, not written as the data says).
+End with one line: "Verdict: clear to generate" or "Verdict: fix first".
+
+${shotText(target)}
+
+CAST
+${(F.shots[target].characters as string[] | undefined ?? []).map((n) => `${n}: ${F.cast[n]?.description ?? ""}`).join("\n")}
+
+PROMPT
+${prompt}`;
+  }
+  return { error: "Not found." };
+}
+
+function reply(body: unknown, status: number, origin: string): Response {
+  return new Response(body === null ? null : JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      Vary: "Origin",
+    },
+  });
+}
+
+async function visitorKey(ip: string): Promise<string> {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip)); // never store raw addresses
+  return "ip:" + [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const origin = req.headers.get("Origin") ?? "";
+    const ok = env.ALLOWED_ORIGINS.split(",").includes(origin);
+    if (req.method === "OPTIONS") return reply(null, ok ? 204 : 403, ok ? origin : "");
+    if (!ok) return reply({ error: "Not allowed." }, 403, "");
+    if (req.method !== "POST") return reply({ error: "Use POST." }, 405, origin);
+
+    let body: Record<string, unknown>;
+    try {
+      body = (await req.json()) as Record<string, unknown>;
+    } catch {
+      return reply({ error: "Bad request." }, 400, origin);
+    }
+    const t = task(new URL(req.url).pathname, body);
+    if (typeof t !== "string") return reply(t, 400, origin);
+
+    // One Claude call per visitor per hour (owner's limit). The key is set before the call so parallel clicks can't slip through.
+    const key = await visitorKey(req.headers.get("CF-Connecting-IP") ?? "unknown");
+    if (await env.LIMITS.get(key)) return reply({ error: "One question an hour per visitor. Please come back later." }, 429, origin);
+    await env.LIMITS.put(key, "1", { expirationTtl: HOUR });
+
+    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+    try {
+      const msg = await client.messages.create({
+        model: MODEL,
+        max_tokens: 2000,
+        output_config: { effort: "low" },
+        system: SYSTEM,
+        messages: [{ role: "user", content: t }],
+      });
+      if (msg.stop_reason === "refusal") return reply({ error: "Claude declined to answer this one." }, 200, origin);
+      const text = msg.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("\n").trim();
+      return reply({ reply: text || "(no answer)" }, 200, origin);
+    } catch (e) {
+      await env.LIMITS.delete(key); // a failed call doesn't use up the visitor's hour
+      if (e instanceof Anthropic.RateLimitError) return reply({ error: "The demo is busy. Try again in a minute." }, 503, origin);
+      if (e instanceof Anthropic.APIError) return reply({ error: "The demo is resting right now (its monthly budget may be used up)." }, 503, origin);
+      throw e;
+    }
+  },
+};
