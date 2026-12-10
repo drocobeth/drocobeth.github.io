@@ -367,3 +367,8 @@
   .role + .role { border-top: 2px dashed var(--ink); margin-top: 16px; padding-top: 16px; }
   .role h3 { margin: 0; } .role .mono { display: block; margin: 2px 0 6px; font-size: .8rem; opacity: .75; }
   .role p { margin: 0; }
+
+  .post.save { margin: 0 0 24px; }
+  .post.save h3 { font-size: 1.9rem; margin: 4px 0 0; }
+  .price { margin: 0; display: flex; align-items: baseline; gap: 12px; }
+  .price b { font-size: 2.6rem; letter-spacing: -.03em; } .price span { max-width: 16ch; font-weight: 600; }
