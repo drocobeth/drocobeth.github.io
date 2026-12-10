@@ -283,3 +283,59 @@
   .d-apricot { background: var(--apricot); } .d-navy { background: var(--navy); color: var(--cream); } .d-white { background: var(--white); }
   @media (max-width: 860px) { .doors { grid-template-columns: 1fr; } .door { grid-template-rows: 180px 1fr; } }
   @media (prefers-reduced-motion: reduce) { .door:hover .door-art img { transform: none; } .door-art img { transition: none; } }
+
+  /* pictures everywhere */
+  .split-head { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px 40px; align-items: center; margin-bottom: 10px; }
+  .split-head .sub { margin-bottom: 0; }
+  .art-card { overflow: hidden; background: var(--white); aspect-ratio: 3 / 2; }
+  .art-card img { width: 100%; height: 100%; object-fit: cover; }
+  .split-head + * { margin-top: 30px; }
+  .card.has-img { overflow: hidden; }
+  .card-img { margin: -28px -28px 20px; border-bottom: 3px solid var(--ink); aspect-ratio: 2 / 1; overflow: hidden; background: var(--cream); }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .previs { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: center; margin-top: 22px; overflow: hidden; padding: 0 28px 0 0; }
+  .previs-img { border-right: 3px solid var(--ink); height: 100%; }
+  .previs-img img { width: 100%; height: 100%; object-fit: cover; }
+  .fwt { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--white); overflow: hidden; }
+  .fwt-banner { border-right: 3px solid var(--ink); }
+  .fwt-banner img { width: 100%; height: 100%; object-fit: cover; }
+  .fwt-txt { padding: 24px 28px; }
+  .fwt-txt a { color: var(--ink); }
+  .covers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 22px; }
+  .cover { overflow: hidden; aspect-ratio: 1; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .kf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .kf img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); }
+  .paper { grid-template-columns: 210px 90px 1fr auto; padding: 0 26px 0 0; overflow: hidden; }
+  .pimg { width: 100%; height: 100%; min-height: 140px; object-fit: cover; border-right: 3px solid var(--ink); }
+  .tribe { display: grid; grid-template-columns: 1.2fr 1fr; gap: 26px; align-items: start; }
+  .tribe-img { display: block; overflow: hidden; background: var(--white); }
+  .tribe-img img { width: 100%; height: auto; }
+  .tribe-txt .ticks { margin-top: 0; }
+  .tribe-txt .row { margin-top: 18px; }
+  .job { padding: 0; overflow: hidden; gap: 0; grid-template-columns: 240px 1fr; }
+  .job .when { padding: 24px 24px; border-right: 3px solid var(--ink); }
+  .job .when b { font-size: 1.5rem; letter-spacing: -.02em; }
+  .job .when .mono { color: inherit; opacity: .85; }
+  .job > div:last-child { padding: 22px 26px; }
+  .j-tomato .when { background: var(--tomato); } .j-apricot .when { background: var(--apricot); }
+  .j-teal .when { background: var(--teal); color: var(--white); } .j-lime .when { background: var(--lime); }
+  .j-sun .when { background: var(--sun); } .j-navy .when { background: var(--navy); color: var(--cream); }
+  .s-sun { background: var(--sun); } .s-lime { background: var(--lime); } .s-apricot { background: var(--apricot); }
+  .s-sun .chips li, .s-lime .chips li, .s-apricot .chips li { background: var(--white); }
+  .skills h3 { color: var(--ink) !important; }
+  @media (max-width: 980px) {
+    .split-head, .fwt, .tribe, .previs { grid-template-columns: 1fr; }
+    .fwt-banner { border-right: 0; border-bottom: 3px solid var(--ink); }
+    .previs { padding: 0 0 22px; } .previs > div:last-child { padding: 0 24px; }
+    .previs-img { border-right: 0; border-bottom: 3px solid var(--ink); }
+    .covers { grid-template-columns: repeat(3, 1fr); }
+    .kf { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    .paper { grid-template-columns: 1fr; padding: 0 0 20px; gap: 8px; }
+    .paper > *:not(.pimg) { margin: 0 22px; }
+    .pimg { border-right: 0; border-bottom: 3px solid var(--ink); aspect-ratio: 3 / 2; height: auto; }
+    .job { grid-template-columns: 1fr; }
+    .job .when { border-right: 0; border-bottom: 3px solid var(--ink); }
+  }

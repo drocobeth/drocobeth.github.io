@@ -37,14 +37,14 @@
     <span class="tag">Engineering</span>
     <h1 class="ph">Systems, products and pipelines</h1>
     <p class="sub">What I build and run: production systems at Amazon, The ShortFlix, the tools behind my films, and video models on rented GPUs.</p>
-    <nav class="subnav" aria-label="On this page"><a class="ink" href="#amazon">Amazon</a><a class="ink" href="#shortflix">The ShortFlix</a><a class="ink" href="#tools">Film tooling</a><a class="ink" href="#gpu">GPU pipeline</a></nav>
+    <nav class="subnav" aria-label="On this page"><a class="ink" href="#amazon">Amazon</a><a class="ink" href="#shortflix">The ShortFlix</a><a class="ink" href="#fwt">Five Wise Tales</a><a class="ink" href="#tools">Film tooling</a><a class="ink" href="#gpu">GPU pipeline</a></nav>
   </div>
 </section>
 <section class="band bg-sun" id="amazon">
   <div class="wrap">
-    <span class="tag">01 · Amazon</span>
+    <div class="split-head"><div><span class="tag">01 · Amazon</span>
     <h2>Systems behind billions in sales</h2>
-    <p class="sub">Software Development Engineer II since July 2023, on the core brand growth team.</p>
+    <p class="sub">Software Development Engineer II since July 2023, on the core brand growth team.</p></div><div class="art-card ink"><img src="img/eng/amazon.jpg" width="900" height="600" loading="lazy" alt="Toon art: a data factory of pipes and conveyor belts, helper robots sorting tickets, a trophy on a shelf"></div></div>
     <div class="amz">
       <div class="card ink">
         <h3>Amazon Vine and Brand Customer Reviews</h3>
@@ -97,13 +97,36 @@
   </div>
 </section>
 
+<section class="band bg-sun" id="fwt">
+  <div class="wrap">
+    <span class="tag">03 · Automation</span>
+    <h2>Five Wise Tales, with no human in the loop</h2>
+    <p class="sub">An Instagram channel of Indian folk tales and epics in a torn-paper storybook look. Every film is made start to finish by the pipeline: script, drawing, voices, music, render and checks.</p>
+    <div class="fwt ink">
+      <div class="fwt-banner"><img src="img/fwt/banner.jpg" width="1200" height="527" loading="lazy" alt="Five Wise Tales banner: a torn-paper riverbank with a monkey on a crocodile, a golden swan and two courtiers"></div>
+      <div class="fwt-txt">
+        <ul class="ticks">
+          <li><strong>80 reels</strong> on <a href="https://www.instagram.com/fivewisetales/">@fivewisetales</a>: Akbar and Birbal, Jataka, Panchatantra, Ramayana, Mahabharata and Hindu tales.</li>
+          <li><strong>Drawn in code.</strong> Every frame is drawn on a canvas in the browser from a shared cast, so a character looks the same in every film. No image or video model.</li>
+          <li><strong>Voices and music for free.</strong> Text-to-speech narration with word timings, and music from a local model.</li>
+          <li><strong>Checked by machine.</strong> Headless Chromium and ffmpeg render the MP4; a Whisper speech check, a loudness check and frame checks gate every film.</li>
+          <li><strong>The first version ran unattended on YouTube:</strong> Gemini wrote and reviewed each script, a vision check described every keyframe and code decided pass or fail, bad clips regenerated themselves inside a budget, and it published itself. The first fully unattended episode cost $0.45.</li>
+        </ul>
+        <p class="note" style="color:var(--ink)">Its 80 reels also became the first dataset of my <a href="research.html#tribe">brain-model research</a>.</p>
+      </div>
+    </div>
+    <div class="covers"><div class="cover ink"><img src="img/fwt/akbar-birbal.jpg" width="360" height="360" loading="lazy" alt="Akbar and Birbal playlist cover"></div><div class="cover ink"><img src="img/fwt/jataka-tales.jpg" width="360" height="360" loading="lazy" alt="Jataka Tales playlist cover"></div><div class="cover ink"><img src="img/fwt/panchatantra.jpg" width="360" height="360" loading="lazy" alt="Panchatantra playlist cover"></div><div class="cover ink"><img src="img/fwt/ramayana.jpg" width="360" height="360" loading="lazy" alt="Ramayana playlist cover"></div><div class="cover ink"><img src="img/fwt/mahabharata.jpg" width="360" height="360" loading="lazy" alt="Mahabharata playlist cover"></div><div class="cover ink"><img src="img/fwt/hindu-tales.jpg" width="360" height="360" loading="lazy" alt="Hindu Tales playlist cover"></div></div>
+  </div>
+</section>
+
 <section class="band bg-lime" id="tools">
   <div class="wrap">
-    <span class="tag">03 · Tools I built</span>
+    <span class="tag">04 · Tools I built</span>
     <h2>Film tooling</h2>
-    <p class="sub">A video model only knows the prompt in front of it. These two small Python tools hold the rest of the film, so nobody drifts between shots.</p>
+    <p class="sub">A video model only knows the prompt in front of it. These small Python tools hold the rest of the film, so nobody drifts between shots.</p>
     <div class="two">
-      <div class="card ink">
+      <div class="card ink has-img">
+        <div class="card-img"><img src="img/eng/story-map.jpg" width="1200" height="593" loading="lazy" alt="Shaadi ke Laddu's story map: the shot strip, the groom, the laddu thali, the courtyard and the guests linked in shot S1.1, with each one's state"></div>
         <h3>The story map</h3>
         <p>A knowledge graph of the whole film, shot by shot: who and what is in each shot, where they sit, what they hold and what state they're in. On Shaadi ke Laddu:</p>
         <div class="nums"><div><b>30</b><span>people</span></div><div><b>15</b><span>props</span></div><div><b>21</b><span>seats</span></div><div><b>30</b><span>shots</span></div><div><b>270</b><span>state records</span></div><div><b>55</b><span>links</span></div></div>
@@ -113,8 +136,10 @@
           <div><span class="no">REFUSE</span> a name that isn't in the shot</div>
           <div><span class="no">REFUSE</span> a prop back in a state it left</div>
         </div>
+        <div class="row" style="margin-top:18px"><a class="btn red ink out" href="demo/story-map/index.html">Try the story map</a></div>
       </div>
-      <div class="card ink">
+      <div class="card ink has-img">
+        <div class="card-img"><img src="img/eng/edit-room.jpg" width="900" height="600" loading="lazy" alt="Toon art: five locked stages on a board above a big red render button"></div>
         <h3>The Edit Room</h3>
         <p>One local page for every film. Each stage stays locked until everything before it is approved, and a change after approval locks the later stages again.</p>
         <ol class="stages">
@@ -125,16 +150,21 @@
           <li><span>05</span>Render, at the price shown</li>
         </ol>
         <p style="margin:0">Buttons on the page send requests to Claude Code, which does the work and replies on the page.</p>
+        <div class="row" style="margin-top:18px"><a class="btn red ink out" href="demo/edit-room/index.html">Try the Edit Room</a><span class="mono" style="align-self:center;text-transform:none">Read-only demo · Shaadi ke Laddu</span></div>
       </div>
+    <div class="card ink previs">
+      <div class="previs-img"><img src="img/eng/previs.jpg" width="960" height="510" loading="lazy" alt="Blender previs of Shaadi ke Laddu: blocky figures of the giant groom, the bride on a stepladder and guests in the courtyard, camera S1.2 at 21 mm"></div>
+      <div><h3>Blocking in 3D first</h3><p>Before a credit is spent, every shot is blocked in Blender with real measurements: who stands where, the camera, the lens and the timing. The render then follows that blocking.</p><ul class="chips"><li>Blender</li><li>Python</li><li>Shaadi ke Laddu</li></ul></div>
+    </div>
     </div>
   </div>
 </section>
 
 <section class="band" id="gpu">
   <div class="wrap">
-    <span class="tag">04 · GPUs</span>
+    <div class="split-head"><div><span class="tag">05 · GPUs</span>
     <h2>Our own MiniMax H3 pipeline</h2>
-    <p class="sub">MiniMax H3 is an open model that makes picture and sound in one render. I run it in ComfyUI on rented RTX 5090s on RunPod, and chain long scenes by pinning frames from the clip before.</p>
+    <p class="sub">MiniMax H3 is an open model that makes picture and sound in one render. I run it in ComfyUI on rented RTX 5090s on RunPod, and chain long scenes by pinning frames from the clip before.</p></div><div class="art-card ink"><img src="img/eng/gpu.jpg" width="900" height="600" loading="lazy" alt="Toon art: a graphics card in a rack spinning out a film strip, beside a stopwatch and coins"></div></div>
     <div class="gtiles">
       <div class="win ink"><b>$0.69/h</b><p>RTX 5090 at the RunPod community rate.</p></div>
       <div class="win ink cool"><b>$0.13</b><p>A 10-second 704×1280 clip, about 11 minutes.</p></div>
