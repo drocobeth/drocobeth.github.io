@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering · Saad Anwer</title>
+<meta name="description" content="Amazon Vine and Brand Customer Reviews, The ShortFlix, film tooling and a MiniMax H3 GPU pipeline.">
+<meta property="og:title" content="Engineering · Saad Anwer">
+<meta property="og:description" content="Amazon Vine and Brand Customer Reviews, The ShortFlix, film tooling and a MiniMax H3 GPU pipeline.">
+<meta property="og:image" content="img/cover-toon.jpg">
+<meta name="theme-color" content="#FFC22E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Saad Anwer <span>✦</span></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="engineering.html" aria-current="page">Engineering</a>
+      <a href="films.html">Films</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a class="keep cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero bg-tomato">
+  <div class="wrap">
+    <span class="tag">Engineering</span>
+    <h1 class="ph">Systems, products and pipelines</h1>
+    <p class="sub">What I build and run: production systems at Amazon, The ShortFlix, the tools behind my films, and video models on rented GPUs.</p>
+    <nav class="subnav" aria-label="On this page"><a class="ink" href="#amazon">Amazon</a><a class="ink" href="#shortflix">The ShortFlix</a><a class="ink" href="#tools">Film tooling</a><a class="ink" href="#gpu">GPU pipeline</a></nav>
+  </div>
+</section>
+<section class="band bg-sun" id="amazon">
+  <div class="wrap">
+    <span class="tag">01 · Amazon</span>
+    <h2>Systems behind billions in sales</h2>
+    <p class="sub">Software Development Engineer II since July 2023, on the core brand growth team.</p>
+    <div class="amz">
+      <div class="card ink">
+        <h3>Amazon Vine and Brand Customer Reviews</h3>
+        <p class="quote">I own and operate them: 55+ production pipelines, asynchronous workflows, RPC/REST services and BFF-backed frontends, supporting about $1.5B in GMS.</p>
+        <p>I was the SME of Vine's invitation pipelines and data pipelines, and of the voice-side violation and enforcement policies.</p>
+        <ul class="chips"><li>Async + sync services</li><li>OpenSearch</li><li>DynamoDB</li><li>Relational DBs</li><li>Backfills</li><li>Export / import</li><li>CRUD over RPC + REST</li><li>Micro-frontends</li></ul>
+      </div>
+      <div class="card ink">
+        <h3>Operational Excellence Champion Award</h3>
+        <p class="quote">A multi-agent AI operations system for the Vine Biz ticket queue, supporting 80 tickets a day.</p>
+        <p>The agents are grounded on past tickets, Quip and wiki docs and codebase indexes through Bedrock Knowledge Bases, and reach 3 production service MCPs, internal diagnostic tools, live log analysis and Athena queries over Glue data-lake tables.</p>
+        <ul class="chips"><li>Bedrock</li><li>MCP</li><li>RAG</li><li>Multi-agent</li><li>Athena + Glue</li></ul>
+      </div>
+    </div>
+    <div class="wins">
+      <div class="win ink hot"><b>68.9% faster</b><p>Led 7 engineers across orgs on a batch ETL pipeline over 8 data sources for seller homepage recommendations. Cut advertiser time-to-first-click 25.1%. Q1'25 Day 1 Award.</p></div>
+      <div class="win ink"><b>$22M unlocked</b><p>Found 76% of merchants had an incomplete tax status; designed the fix and mentored an intern to ship APIs, async workflows and daily ETL.</p></div>
+      <div class="win ink cool"><b>35M deletions</b><p>Audited 46 data stores and built a federated deletion system at 6.5 TPS with zero SLA misses, for GDPR and CCPA.</p></div>
+      <div class="win ink"><b>218M customers</b><p>A multi-stage ranking algorithm and pipeline for a discount widget on Add to Cart: 494M records, $33.1M in annualized OPS.</p></div>
+      <div class="win ink hot"><b>$50M in 6 months</b><p>An omnichannel brand campaign system that let 2M sellers reach 230M users with brand-exclusive promotions.</p></div>
+      <div class="win ink"><b>$2.4B before that</b><p>Maintained Amazon Attribution and Brand Referral Bonus: 13 apps, 5 public APIs, 9 services, 77 pipelines, 33.2K advertisers, 190K merchants.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="shortflix">
+  <div class="wrap">
+    <span class="tag">02 · Product</span>
+    <h2>The ShortFlix</h2>
+    <p class="sub">Mini-series, short dramas and short films from YouTube, every episode in order. Free, and no account needed to watch.</p>
+    <div class="sf ink">
+      <div class="shot"><img src="img/shortflix-home.jpg" width="1440" height="900" loading="lazy" alt="The ShortFlix home page: a featured series banner above a Top 10 Short Dramas row"></div>
+      <div class="txt">
+        <h3>A catalog AI builds and rules keep honest</h3>
+        <ul class="ticks">
+          <li>In December 2026 the live sitemap listed 2,745 series, 5,567 films and 1,170 creators, in English, Chinese, Spanish, Arabic and Indian languages.</li>
+          <li>Qwen 3.5 4B decides whether two groups of uploads are one show and tags genres and tropes. Gemini watches three 5-second clips of each first episode to hear the language and flag AI-made series.</li>
+          <li>Search by meaning: Gemini Embedding 2 vectors ranked in Meilisearch alongside keyword matches.</li>
+          <li>Videos play in YouTube's own player, so the site stores no video.</li>
+        </ul>
+        <ul class="chips"><li>Postgres 17</li><li>Meilisearch</li><li>Cloud Run</li><li>Cloudflare</li><li>React</li><li>SwiftUI</li><li>Android</li></ul>
+        <div class="row" style="margin-top:22px"><a class="btn red ink out" href="https://theshortflix.com">theshortflix.com</a></div>
+      </div>
+    </div>
+    <div class="duo">
+      <div class="win ink cool"><b>96% vs 67%</b><p>I measured every AI step against plain rules. A name rule beat the model at "which show is this?", so the rule replaced it.</p></div>
+      <div class="win ink"><b>0.991 vs 0.921</b><p>Precision of rules against the model for cast and crew credits on held-out series. The rules stayed.</p></div>
+      <div class="win ink hot"><b>530 PRs</b><p>Merged since October 2026, with Claude Code as my pair.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band bg-lime" id="tools">
+  <div class="wrap">
+    <span class="tag">03 · Tools I built</span>
+    <h2>Film tooling</h2>
+    <p class="sub">A video model only knows the prompt in front of it. These two small Python tools hold the rest of the film, so nobody drifts between shots.</p>
+    <div class="two">
+      <div class="card ink">
+        <h3>The story map</h3>
+        <p>A knowledge graph of the whole film, shot by shot: who and what is in each shot, where they sit, what they hold and what state they're in. On Shaadi ke Laddu:</p>
+        <div class="nums"><div><b>30</b><span>people</span></div><div><b>15</b><span>props</span></div><div><b>21</b><span>seats</span></div><div><b>30</b><span>shots</span></div><div><b>270</b><span>state records</span></div><div><b>55</b><span>links</span></div></div>
+        <div class="term" role="note" aria-label="What the check refuses">
+          <div>$ check before every generation</div>
+          <div><span class="no">REFUSE</span> a sheet missing from the references</div>
+          <div><span class="no">REFUSE</span> a name that isn't in the shot</div>
+          <div><span class="no">REFUSE</span> a prop back in a state it left</div>
+        </div>
+      </div>
+      <div class="card ink">
+        <h3>The Edit Room</h3>
+        <p>One local page for every film. Each stage stays locked until everything before it is approved, and a change after approval locks the later stages again.</p>
+        <ol class="stages">
+          <li><span>01</span>Scenes, in full</li>
+          <li><span>02</span>Shots, with all nine camera fields</li>
+          <li><span>03</span>Cast sheets and keyframes</li>
+          <li><span>04</span>Graph check at 0 problems</li>
+          <li><span>05</span>Render, at the price shown</li>
+        </ol>
+        <p style="margin:0">Buttons on the page send requests to Claude Code, which does the work and replies on the page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gpu">
+  <div class="wrap">
+    <span class="tag">04 · GPUs</span>
+    <h2>Our own MiniMax H3 pipeline</h2>
+    <p class="sub">MiniMax H3 is an open model that makes picture and sound in one render. I run it in ComfyUI on rented RTX 5090s on RunPod, and chain long scenes by pinning frames from the clip before.</p>
+    <div class="gtiles">
+      <div class="win ink"><b>$0.69/h</b><p>RTX 5090 at the RunPod community rate.</p></div>
+      <div class="win ink cool"><b>$0.13</b><p>A 10-second 704×1280 clip, about 11 minutes.</p></div>
+      <div class="win ink"><b>−35%</b><p>Render time with sage attention.</p></div>
+      <div class="win ink hot"><b>99,864</b><p>Tokens where sage's 32-bit offsets overflow. Patched to 64-bit, 15-second renders run.</p></div>
+    </div>
+    <div class="oss">
+      <div class="card ink"><h3><a class="out" href="https://github.com/Leonxlnx/earshot">earshot </a></h3><span class="mono">Leonxlnx/earshot</span><p>Lets Claude Code listen. Every cut gets a whole-film timeline pass for gaps, level cliffs and dead beds.</p></div>
+      <div class="card ink"><h3><a class="out" href="https://github.com/neuregex/freefield">freefield </a></h3><span class="mono">neuregex/freefield</span><p>Higgsfield's apps on open weights. I added first-frame and fix-keyframe inputs to its mixed-media app in my copy.</p></div>
+      <div class="card ink"><h3><a class="out" href="https://github.com/FlashML-org/FreeVideo">FreeVideo </a></h3><span class="mono">FlashML-org/FreeVideo</span><p>A faster, distilled H3. Its continued clips take at most 3 pictures where our scenes use 5 or 6, so it stays a test option.</p></div>
+      <div class="card ink"><h3>Voice tools</h3><span class="mono">Whisper · Chatterbox · Demucs</span><p>Word timings to check spoken lines, and voice conversion on Demucs stems to re-voice a narration on my Mac for free.</p></div>
+    </div>
+    <p class="note">earshot, freefield and FreeVideo are other people's open-source projects. My workflow runs on them.</p>
+  </div>
+</section>
+
+
+<section class="band bg-tomato contact" id="contact">
+  <div class="wrap">
+    <span class="tag">Contact</span>
+    <h2>Let's talk.</h2>
+    <p class="sub">The quickest way to reach me is LinkedIn. My films and their making-ofs are on Higgsfield.</p>
+    <div class="row">
+      <a class="btn ink-fill ink out" href="https://www.linkedin.com/in/sanwer98">LinkedIn</a>
+      <a class="btn ink out" href="https://higgsfield.ai/@sandwerm">Higgsfield @sandwerm</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">© 2026 Saad Anwer</footer>
+</body>
+</html>

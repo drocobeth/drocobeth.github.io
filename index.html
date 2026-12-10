@@ -4,270 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saad Anwer · AI systems and AI films</title>
-<meta name="description" content="Saad Anwer is a software engineer at Amazon who builds AI systems and makes AI films: Amazon Vine, The ShortFlix, GPU video pipelines, character swap and six films on Higgsfield.">
+<meta name="description" content="Saad Anwer is a software engineer at Amazon who builds AI systems and makes AI films.">
 <meta property="og:title" content="Saad Anwer · AI systems and AI films">
-<meta property="og:description" content="Software engineer at Amazon. I build AI systems and make AI films.">
+<meta property="og:description" content="Saad Anwer is a software engineer at Amazon who builds AI systems and makes AI films.">
 <meta property="og:image" content="img/cover-toon.jpg">
 <meta name="theme-color" content="#FFC22E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --cream: #FFF4DE; --ink: #141414; --tomato: #FF5533; --sun: #FFC22E; --teal: #16707F;
-    --navy: #12233F; --apricot: #F3A15B; --lime: #C8F25A; --white: #FFFFFF; --soft: #4A443B;
-    --mono: "Space Mono", ui-monospace, monospace;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-  body { margin: 0; background: var(--cream); color: var(--ink); font: 500 18px/1.55 "Bricolage Grotesque", system-ui, sans-serif; }
-  img { display: block; max-width: 100%; height: auto; }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
-  .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--ink); color: var(--cream); padding: 10px 14px; }
-  .skip:focus { left: 8px; }
-
-  /* the one shared look: thick ink outline + hard flat shadow */
-  .ink { border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); }
-  a.ink, .lift { transition: transform .18s ease-out, box-shadow .18s ease-out; }
-  a.ink:hover, .lift:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
-  a.ink:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
-
-  /* header */
-  header.top { position: sticky; top: 0; z-index: 50; background: var(--sun); border-bottom: 3px solid var(--ink); }
-  header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; }
-  .logo { font-weight: 800; font-size: 1.3rem; text-decoration: none; }
-  .logo span { color: var(--tomato); }
-  header nav { display: flex; gap: 4px; }
-  header nav a { font: 700 .78rem var(--mono); text-transform: uppercase; text-decoration: none; padding: 12px 10px; border-radius: 10px; }
-  header nav a:hover { background: var(--ink); color: var(--sun); }
-  @media (max-width: 900px) { header nav a:not(.keep) { display: none; } }
-
-  /* type bits */
-  .tag { display: inline-block; font: 700 .76rem var(--mono); text-transform: uppercase; letter-spacing: .02em; background: var(--ink); color: var(--cream); padding: 7px 12px; border-radius: 999px; }
-  .tag.light { background: var(--cream); color: var(--ink); }
-  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.035em; }
-  h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; margin: 14px 0 12px; }
-  h3 { font-size: 1.45rem; line-height: 1.15; letter-spacing: -.02em; }
-  p { margin: 0 0 12px; }
-  .sub { font-size: 1.12rem; max-width: 60ch; margin-bottom: 36px; }
-  .mono { font: 700 .78rem var(--mono); text-transform: uppercase; }
-
-  /* buttons */
-  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; font-weight: 800; text-decoration: none; background: var(--white); color: var(--ink); cursor: pointer; }
-  .btn.red { background: var(--tomato); }
-  .btn.ink-fill { background: var(--ink); color: var(--cream); }
-  .row { display: flex; flex-wrap: wrap; gap: 16px; }
-  .arrow::after { content: "→"; }
-  .out::after { content: "↗"; }
-
-  /* hero */
-  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 64px 0 56px; }
-  h1 { font-size: clamp(3rem, 6.6vw, 5.4rem); line-height: .93; letter-spacing: -.045em; margin: 20px 0 22px; }
-  .hl { display: inline-block; padding: 0 .12em; border-radius: 14px; border: 3px solid var(--ink); }
-  .hl.a { background: var(--tomato); transform: rotate(-1.5deg); }
-  .hl.b { background: var(--lime); transform: rotate(1deg); }
-  .hero .lede { font-size: 1.18rem; max-width: 40ch; margin-bottom: 28px; }
-  .art { position: relative; }
-  .art img { width: 100%; aspect-ratio: 1.12; object-fit: cover; object-position: 42% 50%; border-radius: 15px; }
-  .sticker { position: absolute; font-weight: 800; padding: 10px 16px; background: var(--white); white-space: nowrap; }
-  .s1 { top: -20px; left: -20px; background: var(--lime); transform: rotate(-6deg); }
-  .s2 { bottom: 64px; left: -28px; transform: rotate(-3deg); }
-  .s3 { bottom: -22px; right: -12px; background: var(--sun); transform: rotate(4deg); }
-  @media (max-width: 960px) { .hero { grid-template-columns: 1fr; padding-top: 40px; } .art { margin: 10px 14px 14px; } }
-
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-bottom: 56px; }
-  .stat { padding: 20px 22px; background: var(--white); }
-  .stat b { display: block; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-  .stat span { display: block; margin-top: 8px; font-size: .95rem; color: var(--soft); line-height: 1.35; }
-  .stat:nth-child(1) { background: var(--tomato); } .stat:nth-child(1) span { color: var(--ink); }
-  .stat:nth-child(3) { background: var(--lime); } .stat:nth-child(3) span { color: var(--ink); }
-  @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-
-  /* marquee */
-  .marquee { background: var(--ink); color: var(--cream); border-block: 3px solid var(--ink); overflow: hidden; padding: 16px 0; }
-  .marquee .track { display: flex; width: max-content; animation: slide 38s linear infinite; }
-  .marquee span { font: 700 1.05rem var(--mono); text-transform: uppercase; white-space: nowrap; padding: 0 20px; }
-  .marquee i { color: var(--sun); font-style: normal; }
-  @keyframes slide { to { transform: translateX(-50%); } }
-
-  /* sections */
-  section.band { padding: 88px 0; border-bottom: 3px solid var(--ink); }
-  .bg-sun { background: var(--sun); } .bg-teal { background: var(--teal); color: var(--cream); }
-  .bg-lime { background: var(--lime); } .bg-apricot { background: var(--apricot); } .bg-tomato { background: var(--tomato); }
-  .bg-teal .sub { color: var(--cream); }
-
-  /* what I do */
-  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  .tile { padding: 22px; min-height: 210px; display: flex; flex-direction: column; text-decoration: none; }
-  .tile .n { font: 700 .75rem var(--mono); margin-bottom: auto; padding-bottom: 18px; }
-  .tile b { font-size: 1.35rem; line-height: 1.12; margin-bottom: 8px; letter-spacing: -.02em; }
-  .tile p { margin: 0; font-size: .97rem; }
-  .t1 { background: var(--tomato); } .t2 { background: var(--sun); } .t3 { background: var(--teal); color: var(--white); }
-  .t4 { background: var(--lime); } .t5 { background: var(--white); } .t6 { background: var(--apricot); }
-  .t7 { background: var(--navy); color: var(--white); } .t8 { background: var(--white); }
-  @media (max-width: 980px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } .tile { min-height: 0; } }
-
-  /* amazon */
-  .amz { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .card { background: var(--white); padding: 28px; }
-  .card h3 { margin-bottom: 10px; }
-  .wins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
-  .win { background: var(--white); padding: 22px; }
-  .win b { display: block; font-size: 2rem; line-height: 1; letter-spacing: -.04em; margin-bottom: 10px; }
-  .win p { margin: 0; font-size: .97rem; }
-  .win.hot { background: var(--tomato); } .win.cool { background: var(--lime); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 14px 0 0; }
-  .chips li { font: 700 .74rem var(--mono); text-transform: uppercase; border: 2px solid var(--ink); background: var(--cream); border-radius: 999px; padding: 5px 11px; }
-  .quote { font-size: 1.18rem; font-weight: 700; border-left: 6px solid var(--tomato); padding-left: 16px; margin: 6px 0 14px; }
-  @media (max-width: 980px) { .amz { grid-template-columns: 1fr; } .wins { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .wins { grid-template-columns: 1fr; } }
-
-  /* shortflix */
-  .sf { display: grid; grid-template-columns: 1.15fr .85fr; gap: 0; overflow: hidden; background: var(--white); }
-  .sf .shot { border-right: 3px solid var(--ink); background: #1b1414; }
-  .sf .shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-  .sf .txt { padding: 30px; }
-  .ticks { list-style: none; padding: 0; margin: 12px 0 0; }
-  .ticks li { padding-left: 28px; position: relative; margin: 12px 0; font-size: 1rem; }
-  .ticks li::before { content: "✦"; position: absolute; left: 0; color: var(--tomato); font-size: 1.1rem; line-height: 1.4; }
-  .duo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
-  @media (max-width: 980px) { .sf { grid-template-columns: 1fr; } .sf .shot { border-right: 0; border-bottom: 3px solid var(--ink); } .duo { grid-template-columns: 1fr; } }
-
-  /* films */
-  .films { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-  .film { background: var(--white); color: var(--ink); overflow: hidden; display: flex; flex-direction: column; }
-  .film .poster { aspect-ratio: 1000 / 434; border-bottom: 3px solid var(--ink); overflow: hidden; }
-  .film .poster img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease-out; }
-  .film:hover .poster img { transform: scale(1.05); }
-  .film .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
-  .film h3 { margin-bottom: 8px; }
-  .film p { font-size: .96rem; }
-  .film .chips { margin: 2px 0 16px; }
-  .film .links { margin-top: auto; display: flex; gap: 12px; }
-  .film .links a { font-weight: 800; text-decoration: none; padding: 9px 14px; border: 2px solid var(--ink); border-radius: 12px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
-  .film .links a:first-child { background: var(--sun); }
-  .film .links a:hover { background: var(--ink); color: var(--cream); }
-  .post { margin-top: 30px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; background: var(--sun); color: var(--ink); text-decoration: none; }
-  .post h3 { max-width: 34ch; }
-  @media (max-width: 980px) { .films { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 620px) { .films { grid-template-columns: 1fr; } }
-
-  /* swap */
-  .swap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: start; }
-  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
-  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; border-bottom: 2px dashed var(--ink); }
-  .steps li:last-child { border-bottom: 0; }
-  .steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border: 3px solid var(--ink); border-radius: 50%; font-weight: 800; background: var(--sun); }
-  .steps b { display: block; font-size: 1.12rem; }
-  .meter { display: grid; gap: 14px; }
-  .meter .win b small { font-size: 1rem; letter-spacing: 0; font-weight: 700; }
-  @media (max-width: 980px) { .swap { grid-template-columns: 1fr; } }
-
-
-  /* what I make: categories */
-  .cat { margin-top: 64px; }
-  .cat-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-bottom: 24px; }
-  .cat-head .label { font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; padding: 8px 18px; transform: rotate(-1.5deg); color: var(--ink); }
-  .cat-head p { margin: 0; font-size: 1.08rem; max-width: 56ch; }
-  .c-navy { background: var(--navy); color: var(--white) !important; } .c-sun { background: var(--sun); } .c-tomato { background: var(--tomato); }
-  .c-lime { background: var(--lime); } .c-apricot { background: var(--apricot); } .c-white { background: var(--white); }
-  .feat { display: grid; grid-template-columns: 1.2fr 1fr; background: var(--white); color: var(--ink); overflow: hidden; }
-  .feat-img { border-right: 3px solid var(--ink); min-height: 100%; }
-  .feat-img img { width: 100%; height: 100%; object-fit: cover; }
-  .feat-txt { padding: 26px 28px; }
-  .feat-txt h3 { font-size: 1.9rem; margin-bottom: 10px; }
-  .feat-txt p { font-size: 1rem; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-  .links a { font-weight: 800; text-decoration: none; padding: 9px 14px; border: 2px solid var(--ink); border-radius: 12px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; background: var(--white); }
-  .links a:first-child { background: var(--sun); }
-  .links a:hover { background: var(--ink); color: var(--cream); }
-  .reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  .reel { background: var(--white); color: var(--ink); text-decoration: none; overflow: hidden; display: flex; flex-direction: column; }
-  .reel .thumb { aspect-ratio: 4 / 5; border-bottom: 3px solid var(--ink); overflow: hidden; background: var(--ink); }
-  .reel .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease-out; }
-  .reel:hover .thumb img { transform: scale(1.05); }
-  .reel .rb { padding: 16px 18px 18px; }
-  .reel h3 { font-size: 1.2rem; margin-bottom: 6px; }
-  .reel p { margin: 0; font-size: .93rem; }
-  .bg-teal .note a, .bg-teal .sub a { color: var(--sun); }
-  .swap { margin-top: 26px; color: var(--ink); }
-  @media (max-width: 980px) { .feat { grid-template-columns: 1fr; } .feat-img { border-right: 0; border-bottom: 3px solid var(--ink); } .reels { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .reels { grid-template-columns: 1fr; } }
-
-  /* tooling */
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
-  .nums div { border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; background: var(--cream); }
-  .nums b { display: block; font-size: 1.6rem; line-height: 1; }
-  .nums span { font-size: .85rem; }
-  .term { background: var(--ink); color: var(--cream); border-radius: 12px; padding: 16px 18px; font: 700 .8rem/1.9 var(--mono); }
-  .term .no { color: var(--tomato); }
-  .stages { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 10px; }
-  .stages li { display: flex; align-items: center; gap: 12px; border: 2px solid var(--ink); border-radius: 12px; padding: 10px 14px; background: var(--cream); font-weight: 700; }
-  .stages li span { font: 700 .75rem var(--mono); background: var(--ink); color: var(--cream); border-radius: 8px; padding: 3px 8px; }
-  @media (max-width: 980px) { .two { grid-template-columns: 1fr; } }
-
-  /* gpu + oss */
-  .gtiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  .gtiles .win b { font-size: 1.8rem; }
-  .oss { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 28px; }
-  .oss .card { padding: 22px; }
-  .oss h3 { font-size: 1.2rem; }
-  .oss h3 a { text-decoration: none; }
-  .oss h3 a:hover { text-decoration: underline; }
-  .oss .mono { display: block; margin: 4px 0 10px; color: var(--soft); text-transform: none; }
-  .oss p { font-size: .95rem; margin: 0; }
-  .note { margin-top: 18px; font-size: .95rem; }
-  @media (max-width: 980px) { .gtiles, .oss { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .gtiles, .oss { grid-template-columns: 1fr; } }
-
-  /* research */
-  .papers { display: grid; gap: 22px; }
-  .paper { background: var(--white); padding: 24px 26px; display: grid; grid-template-columns: 110px 1fr auto; gap: 18px; align-items: center; }
-  .paper .yr { font-size: 2.4rem; font-weight: 800; letter-spacing: -.04em; }
-  .paper h3 { font-size: 1.25rem; margin-bottom: 4px; }
-  .paper p { margin: 0; font-size: .95rem; }
-  @media (max-width: 760px) { .paper { grid-template-columns: 1fr; gap: 8px; } }
-
-  /* experience */
-  .jobs { display: grid; gap: 22px; }
-  .job { background: var(--white); padding: 24px 26px; display: grid; grid-template-columns: 220px 1fr; gap: 10px 30px; }
-  .job .when b { display: block; font-size: 1.25rem; }
-  .job .when .mono { color: var(--soft); text-transform: none; }
-  .job p { margin: 0 0 8px; }
-  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
-  @media (max-width: 860px) { .job { grid-template-columns: 1fr; } .skills { grid-template-columns: 1fr; } }
-
-  /* contact */
-  .contact h2 { font-size: clamp(3rem, 8vw, 6rem); }
-  footer { padding: 28px 0 40px; font: 700 .8rem var(--mono); text-transform: uppercase; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .marquee .track { animation: none; }
-    a.ink, .lift, .film .poster img { transition: none; }
-    a.ink:hover, .lift:hover { transform: none; }
-    .film:hover .poster img, .reel:hover .thumb img { transform: none; }
-    .reel .thumb img { transition: none; }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top">Saad Anwer <span>✦</span></a>
-    <nav aria-label="Sections">
-      <a href="#amazon">Amazon</a>
-      <a href="#shortflix">ShortFlix</a>
-      <a href="#films">Work</a>
-      <a href="#research">Research</a>
-      <a href="#experience">Experience</a>
-      <a class="keep" href="#contact">Contact</a>
+    <a class="logo" href="index.html">Saad Anwer <span>✦</span></a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="engineering.html">Engineering</a>
+      <a href="films.html">Films</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a class="keep cta" href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -280,7 +39,7 @@
       <h1>I build <span class="hl a">AI systems</span> and make <span class="hl b">AI films.</span></h1>
       <p class="lede">I own production systems and AI agents at Amazon. On my own time I build The ShortFlix, run video models on rented GPUs, and make short films with them.</p>
       <div class="row">
-        <a class="btn red ink arrow" href="#what">See the work</a>
+        <a class="btn red ink arrow" href="films.html">See the work</a>
         <a class="btn ink out" href="https://www.linkedin.com/in/sanwer98">LinkedIn</a>
       </div>
     </div>
@@ -300,293 +59,48 @@
   </div>
 </div>
 
+
 <div class="marquee" aria-hidden="true"><div class="track">
   <span>Distributed systems</span><i>✦</i><span>AI agents + MCP</span><i>✦</i><span>Data pipelines</span><i>✦</i><span>Search</span><i>✦</i><span>Generative video</span><i>✦</i><span>Character swap</span><i>✦</i><span>Machine learning</span><i>✦</i><span>Embedded systems</span><i>✦</i><span>Robotics</span><i>✦</i>
   <span>Distributed systems</span><i>✦</i><span>AI agents + MCP</span><i>✦</i><span>Data pipelines</span><i>✦</i><span>Search</span><i>✦</i><span>Generative video</span><i>✦</i><span>Character swap</span><i>✦</i><span>Machine learning</span><i>✦</i><span>Embedded systems</span><i>✦</i><span>Robotics</span><i>✦</i>
 </div></div>
 
-<section class="band" id="what">
+<section class="band" id="explore">
   <div class="wrap">
-    <span class="tag">What I do</span>
-    <h2>Eight things I'm good at</h2>
-    <p class="sub">From systems behind billions in sales at Amazon to a patent, a 10-minute film and a 48-hour hackathon. Each tile jumps to the details.</p>
-    <div class="tiles">
-      <a class="tile ink t1" href="#amazon"><span class="n">01</span><b>Systems at scale</b><p>55+ production pipelines, async workflows and RPC/REST services at Amazon.</p></a>
-      <a class="tile ink t2" href="#amazon"><span class="n">02</span><b>AI agents</b><p>A multi-agent ops system on Bedrock and MCP that won an award.</p></a>
-      <a class="tile ink t3" href="#shortflix"><span class="n">03</span><b>AI products</b><p>The ShortFlix: a catalog AI builds and rules keep honest.</p></a>
-      <a class="tile ink t4" href="#gpu"><span class="n">04</span><b>GPU video</b><p>Our own MiniMax H3 pipeline on rented RTX 5090s.</p></a>
-      <a class="tile ink t5" href="#make-swap"><span class="n">05</span><b>Character swap</b><p>Viggle Remake plus our face pass: likeness 0.27 → 0.61.</p></a>
-      <a class="tile ink t6" href="#films"><span class="n">06</span><b>Films and reels</b><p>Thought-provoking, absurd comedy, action, parody and motion graphics.</p></a>
-      <a class="tile ink t7" href="#research"><span class="n">07</span><b>Research and robotics</b><p>A granted patent, two journal papers, and Robocon with BIT Mesra's Robolution.</p></a>
-      <a class="tile ink t8" href="#experience"><span class="n">08</span><b>Machine learning</b><p>Document classification from 65% to 95% at Infineon.</p></a>
-    </div>
-  </div>
-</section>
-
-<section class="band bg-sun" id="amazon">
-  <div class="wrap">
-    <span class="tag">01 · Amazon</span>
-    <h2>Systems behind billions in sales</h2>
-    <p class="sub">Software Development Engineer II since July 2023, on the core brand growth team.</p>
-    <div class="amz">
-      <div class="card ink">
-        <h3>Amazon Vine and Brand Customer Reviews</h3>
-        <p class="quote">I own and operate them: 55+ production pipelines, asynchronous workflows, RPC/REST services and BFF-backed frontends, supporting about $1.5B in GMS.</p>
-        <p>I was the SME of Vine's invitation pipelines and data pipelines, and of the voice-side violation and enforcement policies.</p>
-        <ul class="chips"><li>Async + sync services</li><li>OpenSearch</li><li>DynamoDB</li><li>Relational DBs</li><li>Backfills</li><li>Export / import</li><li>CRUD over RPC + REST</li><li>Micro-frontends</li></ul>
-      </div>
-      <div class="card ink">
-        <h3>Operational Excellence Champion Award</h3>
-        <p class="quote">A multi-agent AI operations system for the Vine Biz ticket queue, supporting 80 tickets a day.</p>
-        <p>The agents are grounded on past tickets, Quip and wiki docs and codebase indexes through Bedrock Knowledge Bases, and reach 3 production service MCPs, internal diagnostic tools, live log analysis and Athena queries over Glue data-lake tables.</p>
-        <ul class="chips"><li>Bedrock</li><li>MCP</li><li>RAG</li><li>Multi-agent</li><li>Athena + Glue</li></ul>
-      </div>
-    </div>
-    <div class="wins">
-      <div class="win ink hot"><b>68.9% faster</b><p>Led 7 engineers across orgs on a batch ETL pipeline over 8 data sources for seller homepage recommendations. Cut advertiser time-to-first-click 25.1%. Q1'25 Day 1 Award.</p></div>
-      <div class="win ink"><b>$22M unlocked</b><p>Found 76% of merchants had an incomplete tax status; designed the fix and mentored an intern to ship APIs, async workflows and daily ETL.</p></div>
-      <div class="win ink cool"><b>35M deletions</b><p>Audited 46 data stores and built a federated deletion system at 6.5 TPS with zero SLA misses, for GDPR and CCPA.</p></div>
-      <div class="win ink"><b>218M customers</b><p>A multi-stage ranking algorithm and pipeline for a discount widget on Add to Cart: 494M records, $33.1M in annualized OPS.</p></div>
-      <div class="win ink hot"><b>$50M in 6 months</b><p>An omnichannel brand campaign system that let 2M sellers reach 230M users with brand-exclusive promotions.</p></div>
-      <div class="win ink"><b>$2.4B before that</b><p>Maintained Amazon Attribution and Brand Referral Bonus: 13 apps, 5 public APIs, 9 services, 77 pipelines, 33.2K advertisers, 190K merchants.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="shortflix">
-  <div class="wrap">
-    <span class="tag">02 · Product</span>
-    <h2>The ShortFlix</h2>
-    <p class="sub">Mini-series, short dramas and short films from YouTube, every episode in order. Free, and no account needed to watch.</p>
-    <div class="sf ink">
-      <div class="shot"><img src="img/shortflix-home.jpg" width="1440" height="900" loading="lazy" alt="The ShortFlix home page: a featured series banner above a Top 10 Short Dramas row"></div>
-      <div class="txt">
-        <h3>A catalog AI builds and rules keep honest</h3>
-        <ul class="ticks">
-          <li>In December 2026 the live sitemap listed 2,745 series, 5,567 films and 1,170 creators, in English, Chinese, Spanish, Arabic and Indian languages.</li>
-          <li>Qwen 3.5 4B decides whether two groups of uploads are one show and tags genres and tropes. Gemini watches three 5-second clips of each first episode to hear the language and flag AI-made series.</li>
-          <li>Search by meaning: Gemini Embedding 2 vectors ranked in Meilisearch alongside keyword matches.</li>
-          <li>Videos play in YouTube's own player, so the site stores no video.</li>
-        </ul>
-        <ul class="chips"><li>Postgres 17</li><li>Meilisearch</li><li>Cloud Run</li><li>Cloudflare</li><li>React</li><li>SwiftUI</li><li>Android</li></ul>
-        <div class="row" style="margin-top:22px"><a class="btn red ink out" href="https://theshortflix.com">theshortflix.com</a></div>
-      </div>
-    </div>
-    <div class="duo">
-      <div class="win ink cool"><b>96% vs 67%</b><p>I measured every AI step against plain rules. A name rule beat the model at "which show is this?", so the rule replaced it.</p></div>
-      <div class="win ink"><b>0.991 vs 0.921</b><p>Precision of rules against the model for cast and crew credits on held-out series. The rules stayed.</p></div>
-      <div class="win ink hot"><b>530 PRs</b><p>Merged since October 2026, with Claude Code as my pair.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band bg-teal" id="films">
-  <div class="wrap">
-    <span class="tag light">03 · What I make</span>
-    <h2>Films, reels and edits</h2>
-    <p class="sub">Grouped by what they are. The long making-ofs live on Higgsfield; the reels live on Instagram at <a href="https://www.instagram.com/swapscene.ai/">@swapscene.ai</a>.</p>
-
-    <div class="cat" id="make-thought">
-      <div class="cat-head"><span class="label ink c-navy">Thought-provoking</span><p>Big questions, told slowly.</p></div>
-      <article class="feat ink">
-        <div class="feat-img"><img src="img/created-wide.jpg" width="1600" height="903" loading="lazy" alt="Created poster: a carved wooden figure beside a candle"></div>
-        <div class="feat-txt">
-          <h3>Created</h3>
-          <p>A 9-minute, 55-second animated short. In 2076 a scarred war robot walks through a dead city to an old carver's room and asks who made it. 38 days, about 75 versions, 490 written reviews of what the models made.</p>
-          <p>Also running on Instagram as an 8-episode series.</p>
-          <ul class="chips"><li>Seedance 2.5</li><li>GPT Image</li><li>Episodes 1–4 posted</li></ul>
-          <div class="links">
-            <a class="out" href="https://higgsfield.ai/@sandwerm/projects/created">Watch the film</a>
-            <a class="out" href="https://higgsfield.ai/@sandwerm/blogs/created-what-115-failed-takes-taught-me-about-making-a-10-minute-ai-film">Making-of</a>
-            <a class="out" href="https://www.instagram.com/reel/DgAHWh3ttkJ/">Ep 1</a>
-            <a class="out" href="https://www.instagram.com/reel/DgMMa2vtNuA/">Ep 2</a>
-            <a class="out" href="https://www.instagram.com/reel/Dgf2Xm8NGOs/">Ep 3</a>
-            <a class="out" href="https://www.instagram.com/reel/DglcSQxN1CZ/">Ep 4</a>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="cat" id="make-comedy">
-      <div class="cat-head"><span class="label ink c-sun">Absurd comedy</span><p>Loud, silly and very Indian.</p></div>
-      <article class="feat ink">
-        <div class="feat-img"><img src="img/shaadi-ke-laddu-wide.jpg" width="1600" height="903" loading="lazy" alt="Shaadi ke Laddu poster: a giant groom with a thali while his bride garlands him from a stepladder"></div>
-        <div class="feat-txt">
-          <h3>Shaadi ke Laddu</h3>
-          <p>A 1975 wedding comedy made in 48 hours for Higgsfield's RUN:TIME hackathon. The groom is a giant who can't stop eating laddus, the bride needs a stepladder to garland him, and his ex storms in for the laddus. Every shot was blocked in 3D before a credit was spent.</p>
-          <ul class="chips"><li>Happy Wan Prime</li><li>Blender</li><li>48 hours</li></ul>
-          <div class="links">
-            <a class="out" href="https://higgsfield.ai/@sandwerm/projects/@id__0cc497b8-0d83-4ada-aade-850e148c35f7">Watch</a>
-            <a class="out" href="https://higgsfield.ai/@sandwerm/blogs/shaadi-ke-laddu-a-1975-wedding-comedy-and-every-fix-behind-it">Making-of</a>
-            <a class="out" href="https://www.instagram.com/reel/DguslPANQnL/">Reel</a>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="cat" id="make-action">
-      <div class="cat-head"><span class="label ink c-tomato">Action and motion transfer</span><p>A game's fight, carried into live action.</p></div>
-      <article class="feat ink">
-        <div class="feat-img"><img src="img/kindling-wide.jpg" width="1600" height="903" loading="lazy" alt="Kindling poster: a woman in a green tracksuit runs from a burning doorway"></div>
-        <div class="feat-txt">
-          <h3>Kindling</h3>
-          <p>The GTA 6 home-invasion fight rebuilt beat for beat as live action: 90 seconds, made in 48 hours for RUN:TIME. Almost every fix repaired the footage I had instead of generating it again; one bad join was fixed with a 2-second clip for 4 credits.</p>
-          <ul class="chips"><li>Happy Wan Prime</li><li>Soul 2.0</li><li>48 hours</li></ul>
-          <div class="links">
-            <a class="out" href="https://higgsfield.ai/@sandwerm/projects/@id__63e76494-30d9-4504-ba3f-ca823cb05e55">Watch</a>
-            <a class="out" href="https://higgsfield.ai/@sandwerm/blogs/kindling-a-gta-6-fight-rebuilt-as-live-action-in-48-hours">Making-of</a>
-            <a class="out" href="https://www.instagram.com/reel/DgsJAMGtwc5/">Reel</a>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="cat" id="make-swap">
-      <div class="cat-head"><span class="label ink c-lime">Motion and style transfer</span><p>Real clips re-cast on our own rented-GPU pipeline (Viggle Remake, masked H3 and Wan-Animate-2) for cents.</p></div>
-      <div class="reels">
-        <a class="reel ink" href="https://www.instagram.com/reel/Dfw28Szt5P8/"><div class="thumb"><img src="img/reels/ram-ji.jpg" width="360" height="640" loading="lazy" alt="Animated Ram on a rooftop"></div><div class="rb"><h3>Ram ji</h3><p>Animated from a real clip: 14 seconds for 30 cents.</p></div></a>
-        <a class="reel ink" href="https://www.instagram.com/reel/DfwiOMrNmMv/"><div class="thumb"><img src="img/reels/sita.jpg" width="360" height="640" loading="lazy" alt="Animated Sita on a rooftop"></div><div class="rb"><h3>Sita</h3><p>Same spin, same laugh: 17 seconds for 27 cents.</p></div></a>
-        <a class="reel ink" href="https://www.instagram.com/reel/Dfz96NYNEbp/"><div class="thumb"><img src="img/reels/ram-and-sita.jpg" width="360" height="640" loading="lazy" alt="Original and animated Ram side by side"></div><div class="rb"><h3>Ram and Sita</h3><p>All three takes for $1.23. Genjutsu's list price would be about $15.</p></div></a>
-        <a class="reel ink" href="https://www.instagram.com/reel/DfrhLdXtv9d/"><div class="thumb"><img src="img/reels/dance-recast.jpg" width="360" height="640" loading="lazy" alt="Two dancers recast, compared with Genjutsu"></div><div class="rb"><h3>Dance recast</h3><p>Two dance videos recast: the cheapest version cost 2 cents, a lip-synced one under a dollar.</p></div></a>
-      </div>
-      <div class="swap">
-        <div class="card ink">
-          <h3>How the swap works</h3>
-          <ol class="steps">
-            <li><span><b>Seven setups, one clip</b>H3 reference mode, H3 masked, Wan 2.2 Animate, a swap LoRA and blends of them, each priced and judged on the same three shots.</span></li>
-            <li><span><b>Masked H3 with a silhouette reference</b>SAM masks per person, a motion reference with the people blacked out, and the 4-step Turbo LoRA: the three-shot test for $0.09.</span></li>
-            <li><span><b>Viggle Remake for whole bodies</b>Viggle's open swap model on MiniMax H3, with painted keyframes pinned through each window, on a rented RTX 5090.</span></li>
-            <li><span><b>Our face pass on top</b>Head crops with the guide face blurred, so H3 keeps the smile and the head turn but takes the new face from the portraits.</span></li>
-          </ol>
-        </div>
-        <div class="meter">
-          <div class="win ink cool"><b>0.27 → 0.61</b><p>Face likeness to the portrait (ArcFace) for one character after our face pass. Another went from −0.01 to 0.40.</p></div>
-          <div class="win ink hot"><b>3 people</b><p>Swapped in one 25-second song clip across three serverless jobs, for $0.24.</p></div>
-          <p class="note">Viggle Remake is <a href="https://huggingface.co/Viggle/Viggle-Remake">Viggle's open model and agent</a>. The face pass and the masked Turbo route are ours.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="cat" id="make-parody">
-      <div class="cat-head"><span class="label ink c-apricot">Parody and style transfer</span><p>Famous faces dropped into the wrong movie, and one dance redrawn.</p></div>
-      <div class="reels">
-        <a class="reel ink" href="https://www.instagram.com/reel/DfzCRbGtaxW/"><div class="thumb"><img src="img/reels/gunda-no-1.jpg" width="640" height="332" loading="lazy" alt="Jensen Huang holding a sword at a dockyard"></div><div class="rb"><h3>Gunda No. 1</h3><p>The tech giants bullish on AI fight to be "gunda number 1". 60 cents on an RTX 5090.</p></div></a>
-        <a class="reel ink" href="https://www.instagram.com/reel/DfrXaucNcna/"><div class="thumb"><img src="img/reels/gharwali-baharwali.jpg" width="368" height="640" loading="lazy" alt="Jensen Huang between two women in a doorway"></div><div class="rb"><h3>Gharwali Baharwali</h3><p>Apna bhai Jensen, caught between two sides. Rendered on an RTX 5090.</p></div></a>
-        <a class="reel ink" href="https://www.instagram.com/reel/Dfl_LZkNPYz/"><div class="thumb"><img src="img/reels/jensen-alice-spy.jpg" width="640" height="360" loading="lazy" alt="Jensen Huang in a Bollywood boardroom scene"></div><div class="rb"><h3>Alice is a spy</h3><p>When Jensen finds out. Rendered on an RTX 5090.</p></div></a>
-        <a class="reel ink" href="https://www.instagram.com/reel/DgjoO_-t2OB/"><div class="thumb"><img src="img/reels/dance-it-off-reel.jpg" width="360" height="640" loading="lazy" alt="A big mustached man dancing in front of a blue shutter"></div><div class="rb"><h3>Dance It Off</h3><p>One character picture plus one dance video, no prompt: Genjutsu redraws the whole reel.</p></div></a>
-      </div>
-      <p class="note">Dance It Off's <a href="https://higgsfield.ai/@sandwerm/blogs/dance-it-off-ai-style-transfer-with-genjutsu">making-of</a> and <a href="https://higgsfield.ai/@sandwerm/projects/dance-it-off">project</a> are on Higgsfield.</p>
-    </div>
-
-    <div class="cat" id="make-mograph">
-      <div class="cat-head"><span class="label ink c-white">Motion graphics storytelling</span><p>Edits and cartoons where the drawing, the timing and the words carry the story.</p></div>
-      <div class="reels">
-        <a class="reel ink" href="https://www.instagram.com/reel/DgwnaSCNUqx/"><div class="thumb"><img src="img/reels/bole-che.jpg" width="360" height="640" loading="lazy" alt="Bole Che title card with tongs holding an ember"></div><div class="rb"><h3>Bole Che!</h3><p>The old Parsi-theatre "che" tongue twister as a cartoon, every "ch" word popping on its spoken beat. Drawn with GPT Image, animated in code with HyperFrames and Three.js.</p></div></a>
-        <a class="reel ink" href="https://www.instagram.com/reel/DghQwYNtDAu/"><div class="thumb"><img src="img/reels/eagle-reel.jpg" width="360" height="640" loading="lazy" alt="An eagle in flight against a red sun"></div><div class="rb"><h3>Eagle and the Sparrows</h3><p>A 9.6-second action cartoon from three Seedance 2.5 clips, every keyframe painted from one master frame.</p></div></a>
-        <a class="reel ink" href="https://higgsfield.ai/@sandwerm/projects/the-timeline"><div class="thumb"><img src="img/the-timeline.jpg" width="1000" height="434" loading="lazy" style="object-position:12% 50%" alt="The Timeline poster: a cartoon couple above the clouds"></div><div class="rb"><h3>The Timeline</h3><p>16 places we've been, April 2023 to December 2026, as a 2-minute cartoon on a map. MAGI-2 and HyperFrames.</p></div></a>
-      </div>
-      <p class="note">Making-ofs: <a href="https://higgsfield.ai/@sandwerm/blogs/eagle-and-the-sparrows-a-10-second-action-cartoon-from-3-seedance-2-5-clips">Eagle and the Sparrows</a> · <a href="https://higgsfield.ai/@sandwerm/blogs/how-i-turned-16-places-we-ve-been-into-a-2-minute-cartoon-with-magi-2">The Timeline</a></p>
-    </div>
-
-    <a class="post ink" href="https://higgsfield.ai/@sandwerm/blogs/what-i-do-differently-making-ai-films-17-techniques-with-the-numbers">
-      <div><span class="mono">The method behind all of it</span><h3>What I do differently making AI films: 17 techniques, with the numbers</h3></div>
-      <span class="btn ink-fill ink out">Read the post</span>
-    </a>
-  </div>
-</section>
-
-<section class="band bg-lime" id="tools">
-  <div class="wrap">
-    <span class="tag">04 · Tools I built</span>
-    <h2>Film tooling</h2>
-    <p class="sub">A video model only knows the prompt in front of it. These two small Python tools hold the rest of the film, so nobody drifts between shots.</p>
-    <div class="two">
-      <div class="card ink">
-        <h3>The story map</h3>
-        <p>A knowledge graph of the whole film, shot by shot: who and what is in each shot, where they sit, what they hold and what state they're in. On Shaadi ke Laddu:</p>
-        <div class="nums"><div><b>30</b><span>people</span></div><div><b>15</b><span>props</span></div><div><b>21</b><span>seats</span></div><div><b>30</b><span>shots</span></div><div><b>270</b><span>state records</span></div><div><b>55</b><span>links</span></div></div>
-        <div class="term" role="note" aria-label="What the check refuses">
-          <div>$ check before every generation</div>
-          <div><span class="no">REFUSE</span> a sheet missing from the references</div>
-          <div><span class="no">REFUSE</span> a name that isn't in the shot</div>
-          <div><span class="no">REFUSE</span> a prop back in a state it left</div>
-        </div>
-      </div>
-      <div class="card ink">
-        <h3>The Edit Room</h3>
-        <p>One local page for every film. Each stage stays locked until everything before it is approved, and a change after approval locks the later stages again.</p>
-        <ol class="stages">
-          <li><span>01</span>Scenes, in full</li>
-          <li><span>02</span>Shots, with all nine camera fields</li>
-          <li><span>03</span>Cast sheets and keyframes</li>
-          <li><span>04</span>Graph check at 0 problems</li>
-          <li><span>05</span>Render, at the price shown</li>
-        </ol>
-        <p style="margin:0">Buttons on the page send requests to Claude Code, which does the work and replies on the page.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="gpu">
-  <div class="wrap">
-    <span class="tag">05 · GPUs</span>
-    <h2>Our own MiniMax H3 pipeline</h2>
-    <p class="sub">MiniMax H3 is an open model that makes picture and sound in one render. I run it in ComfyUI on rented RTX 5090s on RunPod, and chain long scenes by pinning frames from the clip before.</p>
-    <div class="gtiles">
-      <div class="win ink"><b>$0.69/h</b><p>RTX 5090 at the RunPod community rate.</p></div>
-      <div class="win ink cool"><b>$0.13</b><p>A 10-second 704×1280 clip, about 11 minutes.</p></div>
-      <div class="win ink"><b>−35%</b><p>Render time with sage attention.</p></div>
-      <div class="win ink hot"><b>99,864</b><p>Tokens where sage's 32-bit offsets overflow. Patched to 64-bit, 15-second renders run.</p></div>
-    </div>
-    <div class="oss">
-      <div class="card ink"><h3><a class="out" href="https://github.com/Leonxlnx/earshot">earshot </a></h3><span class="mono">Leonxlnx/earshot</span><p>Lets Claude Code listen. Every cut gets a whole-film timeline pass for gaps, level cliffs and dead beds.</p></div>
-      <div class="card ink"><h3><a class="out" href="https://github.com/neuregex/freefield">freefield </a></h3><span class="mono">neuregex/freefield</span><p>Higgsfield's apps on open weights. I added first-frame and fix-keyframe inputs to its mixed-media app in my copy.</p></div>
-      <div class="card ink"><h3><a class="out" href="https://github.com/FlashML-org/FreeVideo">FreeVideo </a></h3><span class="mono">FlashML-org/FreeVideo</span><p>A faster, distilled H3. Its continued clips take at most 3 pictures where our scenes use 5 or 6, so it stays a test option.</p></div>
-      <div class="card ink"><h3>Voice tools</h3><span class="mono">Whisper · Chatterbox · Demucs</span><p>Word timings to check spoken lines, and voice conversion on Demucs stems to re-voice a narration on my Mac for free.</p></div>
-    </div>
-    <p class="note">earshot, freefield and FreeVideo are other people's open-source projects. My workflow runs on them.</p>
-  </div>
-</section>
-
-<section class="band bg-apricot" id="research">
-  <div class="wrap">
-    <span class="tag">06 · Research and robotics</span>
-    <h2>A patent, papers and robots</h2>
-    <p class="sub">Before software, I studied Electronics and Communication at BIT Mesra: sensors, embedded systems and robots. The patent and papers came out of real-time weld monitoring work with IIT Kharagpur and TCS Research.</p>
-    <div class="papers">
-      <div class="paper ink"><span class="yr">2024</span><div><h3>A system for real-time monitoring, prediction, and control of weld quality in friction stir welding</h3><p>Indian Patent No. 517687, granted 29 Feb 2024 (filed 1 Jan 2020). Patentees: IIT Kharagpur and TCS Research and Innovation. Inventors: D. Mishra, S. K. Pal, A. Gupta, P. Raj, A. Kumar, S. Anwer and others.</p></div><a class="btn ink out" href="https://coeamt.iitkgp.ac.in/pdf/Granted%20Pat.Cert.No.517687_202031000072.pdf">Certificate</a></div>
-      <div class="paper ink"><span class="yr">2020</span><div><h3>Real time monitoring and control of friction stir welding process using multiple sensors</h3><p>CIRP Journal of Manufacturing Science and Technology. D. Mishra, A. Gupta, P. Raj, A. Kumar, S. Anwer, S. K. Pal and others.</p></div><a class="btn ink out" href="https://doi.org/10.1016/j.cirpj.2020.03.004">DOI</a></div>
-      <div class="paper ink"><span class="yr">2021</span><div><h3>Sensor based real-time information for monitoring and control of a manufacturing process</h3><p>Engineering Research Express. D. Mishra, A. Gupta, P. Raj, A. Kumar, S. Anwer, S. K. Pal, D. Chakravarty, S. Pal.</p></div><a class="btn ink out" href="https://doi.org/10.1088/2631-8695/ac0777">DOI</a></div>
-      <div class="paper ink"><span class="yr">BIT</span><div><h3>Robolution, BIT Mesra's robotics club</h3><p>I was part of Robolution. Its team, Pratyumins, represented BIT Mesra at Robocon.</p></div><span class="tag">Robocon</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="experience">
-  <div class="wrap">
-    <span class="tag">07 · Experience</span>
-    <h2>Where I've worked</h2>
-    <p class="sub">Electronics at BIT Mesra, machine learning at Infineon, then backend, data and AI engineering at Amazon.</p>
-    <div class="jobs">
-      <div class="job ink"><div class="when"><b>Amazon</b><span class="mono">Jul 2023 – present</span></div><div><h3>Software Development Engineer II</h3><p>Amazon Vine and Brand Customer Reviews; before that Amazon Attribution and Brand Referral Bonus. Highlights are in the Amazon section above.</p></div></div>
-      <div class="job ink"><div class="when"><b>Amazon</b><span class="mono">May – Aug 2022</span></div><div><h3>SDE Intern</h3><p>Built and launched brand logo auto-fill, full stack, for Manage Your Customer Engagement, saving brands 640 hours a year.</p></div></div>
-      <div class="job ink"><div class="when"><b>Infineon</b><span class="mono">Jul 2019 – Jul 2021</span></div><div><h3>Machine Learning Engineer</h3><p>Led a cross-functional team on a semantic search app for market trends, with BERT and BART APIs for summarization and sentiment (Flask, FastAPI) and weekly ETL. Raised multi-label document classification from 65% to 95%, and used transfer learning (Keras, InceptionV3) on wafer defects for €150K a year in savings.</p></div></div>
-      <div class="job ink"><div class="when"><b>Infineon</b><span class="mono">Jan – Jun 2019</span></div><div><h3>ML Intern</h3><p>A smart-recruitment system on BERT that cut duplicate candidate screening queries by 40%.</p></div></div>
-      <div class="job ink"><div class="when"><b>Arizona State</b><span class="mono">Aug 2021 – Dec 2022</span></div><div><h3>M.S. in Computer Science</h3><p>GPA 3.8/4.0.</p></div></div>
-      <div class="job ink"><div class="when"><b>BIT Mesra</b><span class="mono">Jul 2015 – Jun 2019</span></div><div><h3>B.E. in Electronics and Communication</h3><p>Birla Institute of Technology, Mesra, Ranchi. Robolution robotics club.</p></div></div>
-    </div>
-    <div class="skills">
-      <div class="card ink"><h3>Languages</h3><ul class="chips"><li>Java</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C++</li><li>Scala</li><li>Kotlin</li><li>SQL</li></ul></div>
-      <div class="card ink"><h3>Cloud and data</h3><ul class="chips"><li>Lambda</li><li>ECS</li><li>DynamoDB</li><li>SQS / SNS</li><li>Step Functions</li><li>EventBridge</li><li>CDK</li><li>Flink</li><li>Kinesis</li><li>EMR</li><li>Glue</li><li>Athena</li><li>OpenSearch</li></ul></div>
-      <div class="card ink"><h3>AI and frameworks</h3><ul class="chips"><li>Bedrock</li><li>MCP</li><li>RAG</li><li>LlamaIndex</li><li>Transformers</li><li>ComfyUI</li><li>Spring Boot</li><li>Dagger</li><li>FastAPI</li><li>React</li><li>Jest</li><li>Cypress</li></ul></div>
+    <span class="tag">Explore</span>
+    <h2>Four ways in</h2>
+    <div class="doors">
+      <a class="door ink" href="engineering.html">
+        <div class="door-art"><img src="img/shortflix-home.jpg" width="1440" height="900" alt="The ShortFlix home page"></div>
+        <div class="door-body d-sun"><span class="mono">01</span><h3>Engineering</h3>
+          <ul><li>Amazon Vine, Brand Customer Reviews and an award-winning AI ops agent</li><li>The ShortFlix: 2,745 series, search by meaning</li><li>Our own GPU video pipeline and film tooling</li></ul>
+          <span class="go">Open engineering →</span></div>
+      </a>
+      <a class="door ink" href="films.html">
+        <div class="door-art"><img src="img/created-wide.jpg" width="1600" height="903" alt="Created poster"></div>
+        <div class="door-body d-teal"><span class="mono">02</span><h3>Films and reels</h3>
+          <ul><li>14 pieces in six kinds, from thought-provoking to absurd comedy</li><li>Character swaps for cents on rented GPUs</li><li>Making-ofs with the numbers</li></ul>
+          <span class="go">Open films →</span></div>
+      </a>
+      <a class="door ink" href="research.html">
+        <div class="door-art type d-apricot"><b>Patent<br>517687</b><span>Real-time weld quality control, granted 2024</span></div>
+        <div class="door-body d-lime"><span class="mono">03</span><h3>Research and robotics</h3>
+          <ul><li>A granted Indian patent with IIT Kharagpur and TCS Research</li><li>Two journal papers on real-time sensing</li><li>Robocon with BIT Mesra's Robolution</li></ul>
+          <span class="go">Open research →</span></div>
+      </a>
+      <a class="door ink" href="about.html">
+        <div class="door-art type d-navy"><ol class="years"><li><b>2023–</b>Amazon</li><li><b>2021–22</b>Arizona State</li><li><b>2019–21</b>Infineon</li><li><b>2015–19</b>BIT Mesra</li></ol></div>
+        <div class="door-body d-white"><span class="mono">04</span><h3>About</h3>
+          <ul><li>Experience from ML at Infineon to SDE II at Amazon</li><li>Education and skills</li><li>How to reach me</li></ul>
+          <span class="go">Open about →</span></div>
+      </a>
     </div>
   </div>
 </section>
 
 <section class="band bg-tomato contact" id="contact">
   <div class="wrap">
-    <span class="tag">08 · Contact</span>
+    <span class="tag">Contact</span>
     <h2>Let's talk.</h2>
     <p class="sub">The quickest way to reach me is LinkedIn. My films and their making-ofs are on Higgsfield.</p>
     <div class="row">
